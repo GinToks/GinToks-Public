@@ -1,0 +1,70 @@
+/* Avoid sliding the camera controls past the left edge on mid-size tablets.
+   The drawer leaves an unobstructed toolbar to dismiss/switch panels. */
+@media (min-width:761px) and (max-width:900px) {
+  .world-app[data-drawer-open=true] .world-view-controls,
+  .world-app[data-drawer-open=true] .stage-guide { visibility:hidden; }
+}
+/* Desktop header is 60px even in a short landscape viewport; reserve real
+   header/dock heights so neither obscures the HUD or switches. */
+@media (min-width:761px) and (max-height:500px) {
+  :root { --world-top:60px; --world-bottom:82px; }
+  .world-hud { top:calc(var(--world-top) + 3px); }
+  .world-app .world-drawer { max-height:calc(100dvh - var(--world-top) - var(--world-bottom) - 16px); }
+}
+/* A room is a fullscreen experience, not a narrow web article. On very large
+   screens, scale the UI chrome for reading at a distance; do not scale the
+   WebGL renderer, animate surfaces, or affect the user's room content. */
+@media (min-width:1600px) and (min-height:720px) {
+  :root {
+    --world-large-control:clamp(50px,2.4vw,82px);
+    --world-large-label:clamp(13px,.9vw,24px);
+    --world-large-icon:clamp(22px,1.35vw,42px);
+    --world-drawer-size:clamp(460px,22vw,720px);
+    --world-top:calc(var(--world-large-control) + 18px);
+    --world-bottom:calc(var(--world-large-control) + 36px);
+  }
+  .world-app .world-topbar {min-height:var(--world-top);}
+  .world-app .world-topbar .brand {font-size:clamp(20px,1.2vw,36px);}
+  .world-app .world-topbar .brand small {font-size:clamp(9px,.6vw,16px);}
+  .world-app .world-topbar .logo {font-size:var(--world-large-icon);}
+  .world-app .world-topbar .topright nav a {min-height:var(--world-large-control);font-size:var(--world-large-label);display:grid;place-items:center;}
+  .world-app .world-heading {width:clamp(480px,28vw,940px);}
+  .world-app .world-heading h1 {font-size:clamp(34px,1.85vw,62px);}
+  .world-app .world-heading .world-hud-meta,
+  .world-app .world-mode .badge,
+  .world-app .world-mode .edit-toggle,
+  .world-app .stage-guide {font-size:var(--world-large-label);}
+  .world-app .world-mode .badge {max-width:none;}
+  .world-app .world-mode .edit-toggle {min-height:var(--world-large-control);}
+  .world-app .world-toolbar {height:calc(var(--world-large-control) + 12px);}
+  .world-app .world-toolbar button {
+    min-height:var(--world-large-control); min-width:clamp(86px,4.6vw,160px);
+    font-size:var(--world-large-label); padding-inline:12px;
+  }
+  .world-app .world-toolbar button strong,
+  .world-app .world-toolbar .world-board-focus {font-size:var(--world-large-label);}
+  .world-app .world-toolbar button span {font-size:var(--world-large-icon);}
+  .world-app .world-view-controls button {
+    min-height:var(--world-large-control); min-width:var(--world-large-control);
+    font-size:var(--world-large-label);
+  }
+  .world-app .world-view-controls #fullscreen {font-size:var(--world-large-icon);}
+  .world-app .world-drawer { width:var(--world-drawer-size); }
+  .world-app[data-drawer-open=true] .world-view-controls {
+    right:calc(var(--world-drawer-size) + 30px);
+  }
+  .world-app .drawer-header h2 {font-size:clamp(25px,1.4vw,44px);}
+  .world-app .drawer-header .eyebrow {font-size:clamp(10px,.65vw,18px);}
+  .world-app .drawer-header button {min-width:var(--world-large-control); min-height:var(--world-large-control);}
+  .world-app .drawer-scroll {padding:clamp(16px,1vw,30px);}
+  .world-app .drawer-panel :is(button,input,textarea,select) {font-size:var(--world-large-label);}
+  .world-app .drawer-panel :is(button,input,select) {min-height:var(--world-large-control);}
+  .world-app .drawer-panel .row h3,
+  .world-app .drawer-panel .template strong,
+  .world-app .drawer-panel .board-preset strong {font-size:var(--world-large-label);}
+  .world-app .drawer-panel :is(.tiny, label, .pin-header p) {font-size:clamp(12px,.7vw,20px);}
+  .world-app .drawer-panel .templates .template .mini {height:clamp(63px,4.5vw,110px);}
+  .world-app .drawer-panel .board-presets .board-swatch {height:clamp(36px,3vw,72px);}
+  .world-app .drawer-panel .board-presets .board-preset {grid-template-rows:auto 1fr;}
+  .world-app .drawer-panel .row>button {white-space:normal;}
+}

@@ -1,0 +1,5 @@
+(()=>{'use strict';const ru=document.documentElement.lang!=='en',tr=(a,b)=>ru?a:b;
+function net(){document.querySelectorAll('a.ev-source').forEach(a=>{if(navigator.onLine){a.removeAttribute('aria-disabled')}else a.setAttribute('aria-disabled','true');const note=a.parentElement.querySelector('.ev-net-status');if(note)note.textContent=navigator.onLine?'':tr('Внешний источник требует интернета. Внутриигровая справка доступна здесь.','External source requires internet. The in-game reference is available here.')})}
+document.addEventListener('click',e=>{const a=e.target.closest('a.ev-source');if(a&&!navigator.onLine){e.preventDefault();net();return}const back=e.target.closest('a[data-ev-return-tab]');if(back){try{if(history.length<=1){window.close();/* A tab opened from a game can close. If disallowed, follow the real catalogue link. */}}catch{}}});
+window.addEventListener('online',net);window.addEventListener('offline',net);document.addEventListener('DOMContentLoaded',net);window.addEventListener('evidence:ready',net);net();
+})();

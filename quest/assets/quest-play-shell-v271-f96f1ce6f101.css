@@ -1,0 +1,21 @@
+/* The persistent tab bar and in-game settings are deliberately retained. */
+html[data-quest-immersive="1"] #gtq-shell>.gtq-shell-inner,
+html[data-quest-immersive="1"] #gtq-shell>.gtq-state-line,
+html[data-quest-immersive="1"] #gtq-shell>.gtq-toast{display:none!important}
+html[data-quest-immersive="1"] #gtq-shell{padding-top:0!important}
+@media(max-width:750px){
+ html[data-quest-immersive="1"] #gtq-shell{height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important}
+}
+html[data-quest-playing="1"] body>header,
+html[data-quest-playing="1"] #gtq-shell{display:none!important}
+html[data-quest-playing="1"].gtq-app-active body{padding-bottom:0!important}
+html[data-quest-playing="1"] .gtq-tabs{display:none!important}
+.q24-game-header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 14px;padding:8px 0;border-bottom:1px solid var(--line,#60656a)}
+.q24-game-header .q24-eyebrow{margin:0;min-width:0;overflow-wrap:anywhere}
+.q24-game-header button{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:500px){.q24-game-header .q24-eyebrow{font-size:.72rem}.q24-game-header button{margin-left:auto}}
+/* Exit must remain reachable even after scrolling a long investigation. */
+html[data-quest-playing="1"] body>footer{display:none!important}
+.q24-game-header{position:sticky;top:0;z-index:15;background:var(--bg,#17191c)}
+.q24-opening .q24-game-header{background:#1b2225}
+.q24-opening{overflow:clip}

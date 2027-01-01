@@ -1,0 +1,5 @@
+.world-topbar .cabinet-world-link{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid #ffffff32;color:#fff4e6;padding:6px 9px;border-radius:4px;min-height:39px;font-size:12px;line-height:1;text-decoration:none}
+.world-topbar .cabinet-world-link svg{width:20px;height:20px;flex-shrink:0}
+.world-topbar .cabinet-world-link:focus-visible{outline:2px solid #ff7b5d;outline-offset:2px}
+.world-topbar .cabinet-world-link:hover{border-color:#ff7b5d}
+@media(max-width:760px){.world-topbar .cabinet-world-link{padding:5px;min-width:34px;min-height:39px}.world-topbar .cabinet-world-link span{display:none}.world-topbar .topright{gap:4px}}

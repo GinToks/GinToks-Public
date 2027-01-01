@@ -1,0 +1,32 @@
+/* v26: scoped interaction polish; no layout or puzzle state changes. */
+html[data-quest-ui-v26] :is(button,a,summary):focus-visible {
+  outline:2px solid #ff795f;
+  outline-offset:3px;
+}
+html[data-quest-ui-v26] :is(.q24-btn,.q24-primary,.q24-option,.q24-evidence-card,.q24-key,.is-btn,.is-scene-tab,.qd-btn,.q-btn,.gtq-tab):not([disabled],[aria-disabled=true]) {
+  transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease,transform .12s cubic-bezier(.2,.8,.2,1);
+  -webkit-tap-highlight-color:transparent;
+}
+html[data-quest-ui-v26][data-quest-theme=light] :is(button,a,summary):focus-visible {outline-color:#a93725}
+html[data-quest-ui-v26] :is(.q24-btn,.q24-primary,.q24-key,.is-btn,.qd-btn,.q-btn,.gtq-tab):not([disabled],[aria-disabled=true]):active {
+  transform:scale(.985);
+}
+html[data-quest-ui-v26] :is(.q24-option,.q24-evidence-card,.is-scene-tab)[aria-selected=true],
+html[data-quest-ui-v26] :is(.q24-option,.q24-evidence-card,.is-scene-tab)[aria-pressed=true],
+html[data-quest-ui-v26] :is(.q24-option,.q24-evidence-card,.is-scene-tab)[aria-expanded=true],
+html[data-quest-ui-v26] :is(.q24-option,.q24-evidence-card,.is-scene-tab)[aria-checked=true],
+html[data-quest-ui-v26] .is-scene-tab[aria-current=true] {
+  box-shadow:inset 3px 0 #f4775d;
+}
+html[data-quest-ui-v26] :is(.q24-actions,.is-actions,.q-player-nav,.qd-actions) {align-items:stretch}
+html[data-quest-ui-v26] :is(.q24-actions,.is-actions,.q-player-nav,.qd-actions)>:is(button,a) {
+  min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal;
+}
+html[data-quest-ui-v26] :is(.is-scene-list,.is-author-grid,.gm-grid,.q24-stage-layout)>*{min-width:0}
+@media (max-width:600px){
+ html[data-quest-ui-v26] :is(.q24-actions,.is-actions,.q-player-nav) {gap:8px}
+ html[data-quest-ui-v26] :is(.q24-actions,.is-actions,.q-player-nav)>:is(button,a) {min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-quest-ui-v26] :is(.q24-btn,.q24-primary,.q24-option,.q24-evidence-card,.q24-key,.is-btn,.is-scene-tab,.qd-btn,.q-btn,.gtq-tab){transition:none!important;transform:none!important}
+}

@@ -1,0 +1,40 @@
+{
+  "id": "/anywhere/",
+  "name": "GinToks Flow",
+  "short_name": "Flow",
+  "lang": "ru",
+  "description": "Доходы, расходы, накопления и прогноз бюджета с интерактивными графиками. Данные остаются на устройстве, без банковских подключений; работай даже офлайн.",
+  "start_url": "/anywhere/ru/",
+  "scope": "/anywhere/",
+  "display": "standalone",
+  "background_color": "#f3efe6",
+  "theme_color": "#161719",
+  "icons": [
+    {
+      "src": "/anywhere/assets/flow-terminal-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/anywhere/assets/flow-terminal-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [
+    "finance",
+    "productivity"
+  ],
+  "shortcuts": [
+    {
+      "name": "Новая операция",
+      "url": "/anywhere/ru/#ledger-form"
+    },
+    {
+      "name": "Финансовый план",
+      "url": "/anywhere/ru/#planner"
+    }
+  ]
+}

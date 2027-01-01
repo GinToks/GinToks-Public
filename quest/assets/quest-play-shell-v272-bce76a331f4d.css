@@ -1,0 +1,39 @@
+/* The persistent tab bar and in-game settings are deliberately retained. */
+html[data-quest-immersive="1"] #gtq-shell>.gtq-shell-inner,
+html[data-quest-immersive="1"] #gtq-shell>.gtq-state-line,
+html[data-quest-immersive="1"] #gtq-shell>.gtq-toast{display:none!important}
+html[data-quest-immersive="1"] #gtq-shell{padding-top:0!important}
+@media(max-width:750px){
+ html[data-quest-immersive="1"] #gtq-shell{height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important}
+}
+html[data-quest-playing="1"] body>header,
+html[data-quest-playing="1"] #gtq-shell{display:none!important}
+html[data-quest-playing="1"].gtq-app-active body{padding-bottom:0!important}
+html[data-quest-playing="1"] .gtq-tabs{display:none!important}
+.q24-game-header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 14px;padding:8px 0;border-bottom:1px solid var(--line,#60656a)}
+.q24-game-header .q24-eyebrow{margin:0;min-width:0;overflow-wrap:anywhere}
+.q24-game-header button{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:500px){.q24-game-header .q24-eyebrow{font-size:.72rem}.q24-game-header button{margin-left:auto}}
+/* Exit must remain reachable even after scrolling a long investigation. */
+html[data-quest-playing="1"] body>footer{display:none!important}
+.q24-game-header{position:sticky;top:0;z-index:15;background:var(--bg,#17191c)}
+.q24-opening .q24-game-header{background:#1b2225}
+.q24-opening{overflow:clip}
+/* Active games have a single game surface; catalogues remain intact and visible on exit. */
+html[data-quest-game-layer=modern] #legacy-games,
+html[data-quest-game-layer=modern] #gtgames>:not(#gg-view,#gg-status){display:none!important}
+html[data-quest-game-layer=modern] #gtgames{margin:12px auto;width:calc(100% - 24px);min-height:calc(100vh - 24px);min-height:calc(100svh - 24px)}
+html[data-quest-game-layer=modern] #gg-view{margin:0;min-height:calc(100vh - 24px);min-height:calc(100svh - 24px)}
+html[data-quest-game-layer=modern] .gg-active-head{position:sticky;top:0;z-index:10;background:var(--gg-card);padding:8px 0;border-bottom:1px solid var(--gg-line);margin-bottom:8px}
+html[data-quest-game-layer=modern] .gg-active-head>div{min-width:0;overflow-wrap:anywhere}
+html[data-quest-game-layer=modern] .gg-active-head [data-action=back]{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+html[data-quest-game-layer=legacy] #gtgames,
+html[data-quest-game-layer=legacy] #legacy-games>summary,
+html[data-quest-game-layer=legacy] #legacy-games>.hero,
+html[data-quest-game-layer=legacy] #legacy-games>.wrap>:not(#session,#storage-status){display:none!important}
+html[data-quest-game-layer=legacy] #legacy-games{margin:0 auto;border:0;padding:0;max-width:1180px;width:calc(100% - 24px)}
+html[data-quest-game-layer=legacy] #legacy-games>.wrap{max-width:none;width:100%;margin:0;padding:0}
+html[data-quest-game-layer=legacy] #session{margin:12px 0;min-height:calc(100svh - 24px)}
+html[data-quest-game-layer=legacy] .session-top{position:sticky;top:0;z-index:10;background:var(--gt-card,#242628)}
+/* In-game cinematic skip controls no longer exist. Editor preview can still skip. */
+html[data-quest-playing="1"] .gt-cine-controls[data-cine-compact="1"]{display:none!important}

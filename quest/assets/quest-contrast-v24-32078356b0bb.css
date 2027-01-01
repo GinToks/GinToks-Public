@@ -1,0 +1,104 @@
+/* Quest v24 shared runtime contrast repair. No dossier styling: fictional paper,
+   fixed Terminal panels and immersive phone/camera views retain their own palettes. */
+/* v16 inherited v15 theme but did not satisfy the old [data-quest-build="15"] bridge.
+   Bridge legacy application tokens only on runtime documents that declare the theme. */
+html[data-quest-build="16"][data-quest-theme]{--bg:var(--gt-bg);--paper:var(--gt-bg);--light:var(--gt-card);--card:var(--gt-card);--panel:var(--gt-card);--fg:var(--gt-ink);--ink:var(--gt-ink);--line:var(--gt-line);--muted:var(--gt-muted);--dim:var(--gt-muted);--accent:var(--gt-accent);--a:var(--gt-accent);--orange:var(--gt-orange);--dark:#191b1e}
+/* Classic detective creator: explicit compatible surface + foreground, including fieldset legends and labels. */
+html[data-quest-theme] .d-maker{background:var(--gt-bg);color:var(--gt-ink);--paper:var(--gt-bg);--light:var(--gt-card);--ink:var(--gt-ink);--muted:var(--gt-muted);--line:var(--gt-line);--a:var(--gt-accent);--orange:var(--gt-orange);min-width:0}
+html[data-quest-theme] .d-maker-section{background:var(--gt-card);color:var(--gt-ink);border-color:var(--gt-line)}
+html[data-quest-theme] .d-maker-item,html[data-quest-theme] .d-maker-select{background:var(--gt-surface);color:var(--gt-ink);border-color:var(--gt-line)}
+html[data-quest-theme] .d-maker :is(h1,h2,h3,h4,label,legend,.d-field){color:var(--gt-ink);overflow-wrap:anywhere;min-width:0}
+html[data-quest-theme] .d-maker :is(.d-help,.d-muted){color:var(--gt-muted)}
+html[data-quest-theme] .d-maker .d-kicker,html[data-quest-theme] .d-maker-status{color:var(--gt-accent)}
+html[data-quest-theme] .d-maker :is(.d-field input:not([type=checkbox],[type=radio]),.d-field textarea,.d-field select,.d-share-link){background:var(--gt-bg);color:var(--gt-ink);border-color:var(--gt-line);color-scheme:inherit}
+html[data-quest-theme] .d-maker .d-final-option{background:var(--gt-card);color:var(--gt-ink);border-color:var(--gt-line)}
+html[data-quest-theme=dark] .d-maker .d-final-option:has(input:checked){background:#392b26;color:#f5efe5;border-color:#ff987c}
+html[data-quest-theme=light] .d-maker .d-final-option:has(input:checked){background:#ffeadf;color:#3c2019;border-color:#b76145}
+html[data-quest-theme] .d-maker .d-btn:not(.d-primary){background:var(--gt-card);color:var(--gt-ink);border-color:var(--gt-line)}
+html[data-quest-theme] .d-maker .d-primary{background:var(--gt-orange);color:#17191c;border-color:var(--gt-orange)}
+html[data-quest-theme] .d-maker :is(input,textarea)::placeholder{color:var(--gt-muted);opacity:1}
+/* Older author forms, panels, and dialogues share runtime tokens. */
+html[data-quest-theme] :is(.d-doc-dialog,.iv-panel,.iv-board,.iv-archive-file,.iv-archive-gate,.iv-packet-controls,.iv-node,.iv-edge-row,.q-panel,.q-template,.qb-section,.qb-card,.qb-map-node,.qb-choice-edit,.qb-variable,.qb-rule,.d-case-card,.d-side){background-color:var(--gt-card);color:var(--gt-ink);border-color:var(--gt-line)}
+html[data-quest-theme] :is(.d-doc-dialog,.iv-panel,.iv-board,.iv-archive-file,.iv-archive-gate,.iv-packet-controls,.iv-node,.iv-edge-row,.q-panel,.q-template,.qb-section,.qb-card){--paper:var(--gt-bg);--light:var(--gt-card);--ink:var(--gt-ink);--muted:var(--gt-muted);--line:var(--gt-line);--a:var(--gt-accent);--accent:var(--gt-accent)}
+html[data-quest-theme] :is(.d-doc-dialog,.iv-panel,.iv-board,.iv-archive-gate,.iv-packet-controls,.q-panel,.qb-section,.qb-card) :is(input:not([type=checkbox],[type=radio],[type=range]),textarea,select){background-color:var(--gt-bg);color:var(--gt-ink);border-color:var(--gt-line);color-scheme:inherit}
+html[data-quest-theme] :is(.d-doc-dialog,.iv-panel,.iv-board,.iv-archive-gate,.iv-packet-controls,.q-panel,.qb-section,.qb-card) :is(input,textarea)::placeholder{color:var(--gt-muted);opacity:1}
+html[data-quest-theme] .d-doc-dialog .d-doc-text{background:var(--gt-surface);color:var(--gt-ink);border-color:var(--gt-line)}
+html[data-quest-theme] :is(.q-step,.q-step-top,.qb-map-node.current){background-color:var(--gt-surface);color:var(--gt-ink);border-color:var(--gt-line)}
+/* Intentionally dark cards remain fixed in both themes. They contain nested secondary inputs/buttons. */
+html[data-quest-theme] :is(.d-main,.d-terminal,.d-top,.q-summary,.q-player-card,.q-hero-art,.qb-terminal,.qb-player,.q-header,.q-footer,.iv-season,.iv-route,.casebook,.case-notebook,.case-gate){--paper:#f4efe5;--light:#292d31;--ink:#f4efe5;--muted:#c6c2b9;--line:#62676b;--a:#ffb6a1;--accent:#ffb6a1;color:#f4efe5}
+html[data-quest-theme] :is(.d-main,.q-summary,.q-player-card,.qb-player) :is(.d-btn,.q-btn,.qb-btn):not(.d-primary,.q-primary,.qb-primary){background:#292d31;color:#f4efe5;border-color:#72777c}
+html[data-quest-theme] :is(.d-main,.q-summary,.q-player-card,.qb-player) :is(.d-primary,.q-primary,.qb-primary){background:#ff4d2d;color:#17191c;border-color:#ff4d2d}
+html[data-quest-theme] :is(.d-main,.q-summary,.q-player-card,.qb-player) :is(input:not([type=checkbox],[type=radio],[type=range]),textarea,select){color:#f4efe5;background-color:#202428;border-color:#72777c;color-scheme:dark}
+html[data-quest-theme] :is(.d-main,.q-summary,.q-player-card,.qb-player) :is(input,textarea)::placeholder{color:#c6c2b9;opacity:1}
+/* Nested boards on a terminal are mode-adaptive, not fixed Terminal surfaces. */
+html[data-quest-theme] .d-main :is(.iv-panel,.iv-board){--paper:var(--gt-bg);--light:var(--gt-card);--ink:var(--gt-ink);--muted:var(--gt-muted);--a:var(--gt-accent);color:var(--gt-ink);background:var(--gt-card)}
+html[data-quest-theme] .d-main :is(.iv-panel,.iv-board) :is(.d-btn:not(.d-primary),input:not([type=checkbox],[type=radio]),textarea,select){background:var(--gt-surface);color:var(--gt-ink);border-color:var(--gt-line);color-scheme:inherit}
+/* Readable feedback and selected buttons, not a blanket high-contrast color inversion. */
+html[data-quest-theme=dark] :is(.d-maker,.iv-panel,.iv-board,.q-panel,.qb-section) .d-feedback{color:#ffb6a1}
+html[data-quest-theme=light] :is(.d-maker,.iv-panel,.iv-board,.q-panel,.qb-section) .d-feedback{color:#9e371f}
+html[data-quest-theme] .d-side .d-stage[aria-current=step],html[data-quest-theme] .d-filter[aria-pressed=true]{background:#191b1e;color:#f4efe5;border-color:#191b1e}
+/* Advanced Investigation Studio: the .is-main shorthand had reset .is-wrap's inline padding to 0. */
+html[data-quest-page="investigation-studio"] .is-wrap{width:min(1200px,100%);box-sizing:border-box;padding-inline:clamp(14px,4vw,36px);min-width:0;max-width:100%}
+html[data-quest-page="investigation-studio"] .is-wrap.is-main{padding-inline:clamp(14px,4vw,36px)}
+html[data-quest-page="investigation-studio"] :is(#is-author,#is-player-host,#is-module-project,#is-scene-editor,#is-scene-list,#is-starters,.is-author-grid,.is-play-layout,.is-field-grid,.is-module-content){min-width:0;max-width:100%;box-sizing:border-box}
+html[data-quest-page="investigation-studio"] :is(#is-modules-title,#is-example-title){font-size:clamp(1.30rem,3.8vw,1.85rem);line-height:1.22;letter-spacing:-.02em;margin:20px 0 8px;overflow-wrap:anywhere;hyphens:auto;max-width:100%}
+html[data-quest-page="investigation-studio"] section[aria-labelledby="is-modules-title"]>.is-muted,html[data-quest-page="investigation-studio"] section[aria-labelledby="is-example-title"]>.is-muted{margin:6px 0 12px;line-height:1.55;overflow-wrap:anywhere}
+html[data-quest-page="investigation-studio"] .is-module-editor{min-width:0;max-width:100%;overflow-wrap:anywhere}
+html[data-quest-page="investigation-studio"] .is-module-editor>summary{min-height:44px;line-height:1.35;overflow-wrap:anywhere;font-size:clamp(.95rem,2.4vw,1.12rem)}
+html[data-quest-page="investigation-studio"] .is-starter-card{min-width:0;max-width:100%;overflow-wrap:anywhere}
+html[data-quest-page="investigation-studio"] .is-starter-card h3{font-size:clamp(1.06rem,3vw,1.35rem);line-height:1.28;overflow-wrap:anywhere}
+html[data-quest-page="investigation-studio"] .is-starter-card .is-actions>*{min-width:0;max-width:100%}
+html[data-quest-theme] .is-validation summary[data-valid=true]{color:#226a42}
+html[data-quest-theme=dark] .is-validation summary[data-valid=true]{color:#a6e2b9}
+html[data-quest-theme] .gtie-editor :is(input:not([type=checkbox],[type=radio],[type=range]),textarea,select){background:var(--is-bg,var(--gt-bg));color:var(--is-ink,var(--gt-ink));border-color:var(--is-line,var(--gt-line));color-scheme:inherit}
+html[data-quest-theme] .gtie-editor :is(input,textarea)::placeholder{color:var(--is-muted,var(--gt-muted));opacity:1}
+/* In-world papers and screenshots are intentional light media. Scope their descendant tokens instead of darkening props. */
+html[data-quest-theme] .is-evidence-view:not([data-evidence-kind=phone],[data-evidence-kind=witness],[data-evidence-kind=camera],[data-evidence-kind=gallery]){--is-ink:#242629;--is-muted:#55534e;--is-accent:#9b3925;--is-bg:#f9f0d8;--is-card:#fffaf0;--is-surface:#f5efdf;--is-line:#b8ad97;color-scheme:light}
+html[data-quest-theme] .is-evidence-view:is([data-evidence-kind=phone],[data-evidence-kind=witness],[data-evidence-kind=camera],[data-evidence-kind=gallery]){--is-ink:#e8f3ed;--is-muted:#c6d9d2;--is-accent:#a6e3c9;--is-bg:#13292e;--is-card:#193238;--is-surface:#20343a;--is-line:#789796;color-scheme:dark}
+html[data-quest-theme] :is(.is-map,.is-map-detail,.is-timeline li){color:#344a43}
+html[data-quest-theme] .is-map .is-btn:not([aria-pressed=true]){background:#f5f2e7;color:#344a43;border-color:#90a299}
+html[data-quest-theme] .gtie-site:not(.gtie-site-cabinet) .gtie-chip{color:#344a43}
+html[data-quest-theme] .gtie-site-cabinet .gtie-chip{color:#d8e5e8}
+html[data-quest-theme] .gtie-site .gtie-chip[aria-pressed=true]{color:#fff;background:#2b746e}
+html[data-quest-theme] .gtie-detail-button:not([aria-pressed=true]){color:#c6d9e3}
+/* Small screens: actual 14px outer gutter; compact nested cards, keyboard/touch controls stay usable. */
+@media(max-width:750px){
+html[data-quest-page="investigation-studio"] .is-wrap,html[data-quest-page="investigation-studio"] .is-wrap.is-main{padding-inline:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+html[data-quest-page="investigation-studio"] .is-starters{grid-template-columns:minmax(0,1fr);padding:10px;gap:10px}
+html[data-quest-page="investigation-studio"] .is-starter-card{padding:12px;gap:8px}
+html[data-quest-page="investigation-studio"] .is-module-editor{padding:11px;margin:10px 0;border-radius:12px}
+html[data-quest-page="investigation-studio"] .is-author-grid,html[data-quest-page="investigation-studio"] .is-play-layout,html[data-quest-page="investigation-studio"] .is-field-grid{grid-template-columns:minmax(0,1fr)}
+html[data-quest-page="investigation-studio"] :is(#is-modules-title,#is-example-title){font-size:clamp(1.25rem,5.3vw,1.6rem);line-height:1.24;margin:17px 0 6px}
+html[data-quest-page="investigation-studio"] .is-actions{flex-wrap:wrap;min-width:0}
+html[data-quest-page="investigation-studio"] .is-actions .is-btn{white-space:normal;overflow-wrap:anywhere}
+}
+/* Native contrast audit fixes for residual legacy controls. */
+html[data-quest-theme] .q-summary{background:#191b1e;color:#f4efe5;border-color:#62676b}
+html[data-quest-theme] .qb-skip{background:#fffaf0;color:#17191c}
+html[data-quest-theme=dark] .qb-danger,html[data-quest-theme=dark] .qb-validation{color:#ffb6a1}
+html[data-quest-theme=dark] .qb-validation[data-valid=true]{color:#a6e2b9}
+html[data-quest-page=hub][data-quest-theme] .locale[aria-current=page]{color:#17191c}
+html[data-quest-page=hub][data-quest-theme] :is(.story-meta span,.create p){color:var(--gt-muted)}
+html[data-quest-page=hub][data-quest-theme] .investigation-entry{color:#f4efe5}
+html[data-quest-page=hub][data-quest-theme] .investigation-entry h3{color:#f4efe5}
+html[data-quest-page=hub][data-quest-theme] .investigation-entry p{color:#d7d1c6}
+html[data-quest-theme=light][data-quest-page=case-story]{--cs-accent:#a73c26}
+/* Experiences runtime retains its dark promotional artwork and in-game timer,
+   while catalog and session controls are genuinely theme-aware. */
+html[data-quest-page=experiences][data-quest-theme] .hero{background:#17191c;color:#f4efe5;--paper:#f4efe5;--ink:#17191c;--orange:#ff4d2d}
+html[data-quest-page=experiences][data-quest-theme] .skip{color:#17191c;background:#ff4d2d}
+html[data-quest-page=experiences][data-quest-theme] :is(.session-top,.timer){--paper:#f4efe5;--ink:#17191c;color:#f4efe5}
+html[data-quest-page=experiences][data-quest-theme] .filter-grid :is(input,select){background:var(--gt-bg);color:var(--gt-ink);border-color:var(--gt-line);color-scheme:inherit}
+html[data-quest-page=experiences][data-quest-theme] .filter-grid input::placeholder{color:var(--gt-muted);opacity:1}
+html[data-quest-page=experiences][data-quest-theme=dark] :is(.collection .kicker,.collection .count,.card .kicker,.play-action strong){color:var(--gt-accent)}
+html[data-quest-page=experiences][data-quest-theme=dark] :is(.card-desc,.card-meta,.notice,.play-main .lead,.session-progress p){color:var(--gt-muted)}
+html[data-quest-page=experiences][data-quest-theme=dark] :is(.card-progress,.step-list button[data-complete=true] span:first-child){color:#a6e2b9}
+html[data-quest-page=experiences][data-quest-theme=dark] .quiz label:has(input:checked){color:#ffb6a1;background:#392b26}
+/* Editor end: use the same accessible panel and button style as the author workspace. */
+html[data-quest-page="investigation-studio"] .is-main{padding-bottom:24px}
+html[data-quest-page="investigation-studio"] .is-editor-links{margin:18px 0 0;padding:14px;border:1px solid var(--is-line,var(--gt-line));border-radius:14px;background:var(--is-card,var(--gt-card));color:var(--is-ink,var(--gt-ink));min-width:0}
+html[data-quest-page="investigation-studio"] .is-editor-links>strong{display:block;font-size:.95rem;margin-bottom:10px}
+html[data-quest-page="investigation-studio"] .is-editor-links>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:8px;min-width:0}
+html[data-quest-page="investigation-studio"] .is-editor-links a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:9px 12px;border:1px solid var(--is-line,var(--gt-line));border-radius:10px;color:var(--is-ink,var(--gt-ink));background:var(--is-surface,var(--gt-surface));font-size:.9rem;font-weight:650;line-height:1.35;text-decoration:none;overflow-wrap:anywhere;min-width:0}
+html[data-quest-page="investigation-studio"] .is-editor-links a:is(:hover,:focus-visible){border-color:var(--is-accent,var(--gt-accent));color:var(--is-accent,var(--gt-accent))}
+@media(max-width:480px){html[data-quest-page="investigation-studio"] .is-editor-links>div{grid-template-columns:minmax(0,1fr)}}

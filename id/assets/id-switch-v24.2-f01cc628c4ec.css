@@ -1,0 +1,7 @@
+/* Explicit two-step service navigation; no change-triggered side effects. */
+.id-switch{grid-template-columns:1fr minmax(0,320px) auto}
+.id-switch select{width:100%;min-width:0}
+.id-switch>button{min-height:44px;min-width:0;white-space:normal;overflow-wrap:anywhere}
+.id-switch>button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:680px){.id-switch{grid-template-columns:minmax(0,1fr) auto;gap:8px}.id-switch>label{grid-column:1/-1}.id-switch>button{max-width:100%;padding-inline:12px}}
+@media(max-width:300px){.id-switch{grid-template-columns:minmax(0,1fr)}.id-switch>button{width:100%}}

@@ -1,0 +1,35 @@
+/* Festive dossier and editorial card. One small, static decorative scene. */
+[data-gt-season-edition=newyear]{--gt-season-gold:#f5d399;--gt-season-cream:#fff2d6;--gt-season-muted:#e4d8c2;--gt-season-border:#a98b56;--gt-season-night:#152b29}
+:is(.q24-case-card,.gtq-feature-card,.q24-hero)[data-gt-season-edition=newyear]{
+ background:radial-gradient(ellipse at 100% 0%,#34564b 0%,transparent 55%),linear-gradient(150deg,#1d3832,#182724 60%,#222c29)!important;
+ color:var(--gt-season-cream)!important;border-color:var(--gt-season-border)!important;
+ box-shadow:inset 0 0 0 1px #f5d39928,0 8px 24px #101c1720;
+ min-width:0;overflow-wrap:anywhere}
+:is(.q24-case-card,.gtq-feature-card,.q24-hero)[data-gt-season-edition=newyear] :is(h1,h2,h3){color:var(--gt-season-cream)!important}
+:is(.q24-case-card,.gtq-feature-card,.q24-hero)[data-gt-season-edition=newyear] :is(p,.q24-note,.q24-intro,.q24-eyebrow,.gtq-feature-meta){color:var(--gt-season-muted)!important}
+.q24-case-card[data-gt-season-edition=newyear] .q24-meta .q24-tag,.q24-case-card[data-gt-season-edition=newyear] .q24-mechanic-badge,.q24-hero[data-gt-season-edition=newyear] .q24-meta .q24-tag{background:#243a32!important;color:var(--gt-season-cream)!important;border-color:#857d63!important}
+.q24-case-card[data-gt-season-edition=newyear] .q24-primary,.gtq-feature-card[data-gt-season-edition=newyear] .gtq-feature-go{background:var(--gt-season-gold)!important;color:#24271f!important;border-color:var(--gt-season-gold)!important}
+.q24-case-card[data-gt-season-edition=newyear] .q24-eyebrow,.gtq-feature-card[data-gt-season-edition=newyear] .gtq-feature-icon{display:none}
+.gt-season-banner{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(65px,18%,130px);gap:10px;align-items:center;margin:0 0 12px;padding:12px;border:1px solid #e7c58366;border-radius:8px;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 90% 30%,#eac67022,transparent 58%),linear-gradient(105deg,#13231e,#31493b);color:#fff2d6}
+.gt-season-masthead{display:grid;gap:4px;position:relative;z-index:1;min-width:0;overflow-wrap:anywhere}
+.gt-season-edition{display:block;width:fit-content;max-width:100%;border:1px solid #e9c88d;background:#f0d7a3;color:#26382d!important;border-radius:3px;padding:4px 7px;font:800 clamp(10px,1vw,12px)/1.3 ui-monospace,monospace;letter-spacing:.065em;overflow-wrap:anywhere}
+.gt-season-kicker{display:block;color:#fff4db!important;font:700 clamp(10px,1vw,13px)/1.35 ui-monospace,monospace;letter-spacing:.08em}
+.gt-season-status{position:relative;z-index:1;grid-column:1/-1;color:#fff0d1!important;font-size:clamp(.75rem,1.3vw,.88rem);font-weight:650;line-height:1.35;overflow-wrap:anywhere}
+.gt-season-status[data-active=false]{opacity:.85}
+.gt-season-art{position:relative;min-width:0;height:clamp(50px,10vw,90px);color:#ffe3a2;display:grid;place-items:center;pointer-events:none}
+.gt-season-star{font-family:Georgia,serif;font-size:clamp(35px,8vw,70px);line-height:1;z-index:2;color:#ffe4a8;text-shadow:0 0 18px #f6cf6d66}
+.gt-season-orbit{position:absolute;width:90%;height:68%;border:1px solid #e7c58370;border-radius:50%;transform:rotate(-30deg)}
+.gt-season-orbit-b{transform:rotate(30deg);border-color:#e7c58335}
+.gt-season-flake{position:absolute;font-size:clamp(12px,2vw,20px);color:#d8f5e4bd}.gt-season-flake-a{top:0;left:8%}.gt-season-flake-b{bottom:0;right:5%}
+.qd-card[data-gt-season-edition=newyear]{border-color:#b99555!important;box-shadow:inset 0 0 0 1px #e7c58344;min-width:0}
+.qd-card[data-gt-season-edition=newyear] .qd-card-art{position:relative;min-height:145px;background:radial-gradient(ellipse at 60% 48%,#8c805533,transparent 60%),linear-gradient(135deg,#102b25,#335245)!important;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.65fr);align-content:start;gap:10px;padding:12px;overflow:hidden}
+.qd-card[data-gt-season-edition=newyear] .qd-card-art :is(.qd-symbol,.qd-art-type,.qd-new){display:none}
+.qd-card[data-gt-season-edition=newyear] .gt-season-masthead{grid-column:1;max-width:100%;padding-right:0}
+.qd-card[data-gt-season-edition=newyear] .gt-season-art{grid-column:2;padding-top:20px;align-self:end}
+.qd-card[data-gt-season-edition=newyear] .qd-heart{z-index:3;top:8px;right:8px}
+.qd-card[data-gt-season-edition=newyear] .gt-season-status{grid-column:1/-1}
+.q24-hero[data-gt-season-placement=dossier] .gt-season-banner{padding:clamp(14px,2vw,24px)}
+.q24-hero[data-gt-season-placement=dossier] .gt-cine-prologue{background:radial-gradient(ellipse at 90% 0%,#4a6246,transparent 65%),#192b25;border-color:#beaa76}
+.q24-game[data-gt-season-placement=game] .gt-season-game-label{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-inline-start:3px solid #c5a873;padding:8px 12px;background:#1a322b;border-radius:6px;margin-bottom:12px}
+.q24-game[data-gt-season-placement=game] .q24-story{border-inline-start-color:#c5a873!important}
+@media(max-width:360px){.gt-season-banner{padding:10px;gap:6px;grid-template-columns:minmax(0,1fr) 65px}.qd-card[data-gt-season-edition=newyear] .qd-card-art{grid-template-columns:minmax(0,1fr) 72px;padding:10px}.gt-season-kicker{letter-spacing:.04em}}

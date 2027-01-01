@@ -1,0 +1,4 @@
+[data-gt-holiday-hidden]{display:none!important}
+.gt-holiday-badge{display:inline-block;width:max-content;max-width:100%;margin-bottom:.65em;padding:.35em .6em;border:1px solid currentColor;border-radius:.45em;font-size:.75em;font-weight:700;letter-spacing:.04em;text-transform:uppercase;overflow-wrap:anywhere}
+.q24-hidden-message{padding:1rem;border:1px solid currentColor;border-radius:.65rem;overflow-wrap:anywhere}
+[data-gt-hidden-case="1"] [data-action="restart"],[data-gt-hidden-case="1"] [data-action="reset-corrupt"],[data-gt-hidden-case="1"] [data-action="start"]{display:none!important}

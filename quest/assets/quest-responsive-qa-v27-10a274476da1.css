@@ -1,0 +1,5 @@
+/* Quest responsive QA v27: readable large-font cards without page overflow. */
+.level-grid .level,.level-grid .level h3,.level-grid .level p{min-width:0;overflow-wrap:anywhere;hyphens:auto}
+.investigation-entry>div{min-width:0}
+.investigation-entry .entry-action{display:flex;max-width:100%;width:fit-content;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:620px){.investigation-entry .entry-action{width:100%}}

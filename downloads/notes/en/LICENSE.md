@@ -1,0 +1,1 @@
+Copyright GinToks Space. Free for personal use and modification. Do not resell or misrepresent the original pack as your own. Obsidian is an independent product; GinToks Space is not affiliated with its developers.

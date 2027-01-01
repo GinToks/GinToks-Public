@@ -1,0 +1,37 @@
+/* Flow UI27 — compact privacy row where space is available. */
+@media (max-width:900px){
+ .flow23-privacy-tools .muted{width:auto;margin-right:auto;flex:1 1 125px;min-width:0}
+ .flow23-privacy-tools .btn{flex:0 0 auto;max-width:100%}
+ /* Keep persistent save confirmations in normal flow; do not cover titles during scroll. */
+ .statusline:not(:empty):not(.error){position:static;top:auto}
+}
+/* Short landscape windows: reclaim viewport height without reducing hit targets. */
+@media (max-height:500px) and (max-width:1024px){
+ .topbar{position:relative;top:auto}
+ .statusline:not(:empty),.warning{position:static;top:auto}
+ .flow23-privacy-tools{margin-top:7px;gap:6px}
+ .app-shell{padding-top:10px}
+ .app-panel{scroll-margin:12px}
+}
+@media (max-height:500px) and (max-width:900px){
+ .tool-nav a{min-height:44px;flex-direction:row;gap:5px;padding:4px;justify-content:center}
+ .tool-nav a svg{width:18px;height:18px}
+ .tool-nav a strong{font-size:10.5px}
+ .app-shell{padding-bottom:77px}
+}
+@media (max-height:500px) and (max-width:400px){
+ .tool-nav a{flex-direction:column;gap:2px;min-height:51px}
+}
+/* Wider desktop/TV views retain manageable lines, but use more of the screen. */
+@media (min-width:1920px){
+ .wrap{max-width:1600px}
+ .app-shell{grid-template-columns:250px minmax(0,1fr);gap:38px}
+}
+@supports (zoom:1.2){
+ @media (min-width:2560px) and (min-height:1100px){
+  body{zoom:1.2}
+ }
+ @media (min-width:3440px) and (min-height:1500px){
+  body{zoom:1.6}
+ }
+}

@@ -1,0 +1,10 @@
+(()=>{'use strict';
+const key='gintoks-ecosystem-preferences-v25',services=['space','flow','studio','quest','worlds','id'],choices={theme:['system','light','dark'],language:['ru','en']},valid=(f,v)=>Object.hasOwn(choices,f)&&choices[f].includes(v),obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+const defaults=()=>({version:25,theme:null,language:null,overrides:{}});
+function load(){try{const raw=localStorage.getItem(key);if(!raw)return defaults();if(raw.length>4096)throw Error();const v=JSON.parse(raw);if(!obj(v)||v.version!==25||!obj(v.overrides)||Object.keys(v).some(k=>!['version','theme','language','overrides'].includes(k)))throw Error();for(const f of Object.keys(choices))if(v[f]!==null&&!valid(f,v[f]))throw Error();for(const [p,o] of Object.entries(v.overrides))if(!services.includes(p)||!obj(o)||Object.entries(o).some(([f,x])=>!valid(f,x)&&x!=='global'))throw Error();return v}catch{return defaults()}}
+function save(v){try{localStorage.setItem(key,JSON.stringify(v));window.dispatchEvent(new CustomEvent('gintoks:preferences'));return true}catch{return false}}
+function effective(service,field,legacy){if(!services.includes(service)||!Object.hasOwn(choices,field))return null;const p=load();const o=p.overrides[service]?.[field];return o==='global'?(p[field]??null):o??(valid(field,legacy)?legacy:null)??p[field]??null}
+function setDefault(field,value){if(value!==null&&!valid(field,value))return false;if(!Object.hasOwn(choices,field))return false;const p=load();p[field]=value;return save(p)}
+function setOverride(service,field,value){if(!services.includes(service)||!Object.hasOwn(choices,field)||value!==null&&value!=='global'&&!valid(field,value))return false;const p=load();if(value===null){if(p.overrides[service]){delete p.overrides[service][field];if(!Object.keys(p.overrides[service]).length)delete p.overrides[service]}}else{p.overrides[service]??={};p.overrides[service][field]=value}return save(p)}
+globalThis.GTEcosystemPrefs=Object.freeze({key,services,load,effective,setDefault,setOverride});
+})();

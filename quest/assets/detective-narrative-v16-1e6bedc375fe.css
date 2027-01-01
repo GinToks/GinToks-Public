@@ -1,0 +1,7 @@
+/* Rich case narrative, independent of evidence microsite styling. */
+.d-story-intro,.d-story-scene,.d-story-insight,.d-story-epilogue{min-width:0;border:1px solid var(--border,#bdb5a8);border-radius:16px;padding:clamp(14px,2.4vw,25px);margin:14px 0;background:var(--card,#f9f6ee);color:var(--ink,#191b1e);overflow-wrap:anywhere;line-height:1.55}
+html[data-quest-theme=dark] :is(.d-story-intro,.d-story-scene,.d-story-insight,.d-story-epilogue){background:#242629;color:#f5f0e8;border-color:#494950}
+.d-story-intro summary{cursor:pointer;font-weight:800}.d-story-copy p,.d-story-scene p{margin:0 0 .85em}.d-story-copy p:last-child,.d-story-scene p:last-child{margin-bottom:0}
+.d-story-scene{border-left:4px solid #ff4d2d}.d-story-insight h3,.d-story-epilogue h3{margin:.25rem 0 .75rem}.d-story-evidence{padding:12px 14px;background:rgba(255,77,45,.075);border-left:3px solid #ff4d2d;white-space:pre-wrap;margin:10px 0 16px}
+.d-story-question{font-weight:750}.d-story-options{display:grid;min-width:0;gap:8px;border:0;padding:0;margin:0 0 12px}.d-story-options legend{margin:0 0 9px;font-size:.86rem}.d-story-options label{min-width:0;white-space:normal}.d-story-insight .d-btn{margin:2px 0 8px;max-width:100%}.d-story-insight .d-feedback{min-height:1em}.d-story-epilogue{border-top:4px solid #ff4d2d}
+@media(max-width:480px){.d-story-intro,.d-story-scene,.d-story-insight,.d-story-epilogue{border-radius:12px;margin:10px 0;padding:13px;font-size:.93rem}.d-story-options label{padding:10px}}

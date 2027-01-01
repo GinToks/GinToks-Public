@@ -1,0 +1,33 @@
+(function(root,factory){const v=factory();if(typeof module==='object')module.exports=v;else root.GTFlowV14=v})(globalThis,function(){
+'use strict';
+const C=['RUB','USD','EUR','GBP','SGD','CNY','KZT'],cats=['food','transport','housing','shopping','services','fun','travel','other'],MAX=99999999999;
+const keys=(o,k)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===k.length&&k.every(x=>Object.hasOwn(o,x)),n=(x,lo=0,hi=MAX)=>Number.isSafeInteger(x)&&x>=lo&&x<=hi,s=(x,l=80)=>typeof x==='string'&&x.trim().length>0&&x.length<=l&&!x.includes('\0'),id=x=>typeof x==='string'&&/^[\w-]{1,60}$/.test(x);
+const date=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&x>='1900-01-01'&&x<='2199-12-31'&&!Number.isNaN(Date.parse(x+'T00:00:00Z'))&&new Date(x+'T00:00:00Z').toISOString().slice(0,10)===x,iso=d=>d.toISOString().slice(0,10),ms=x=>Date.parse(x+'T00:00:00Z'),day=(x,d)=>iso(new Date(ms(x)+d*86400000));
+function addMonth(x,offset){const [y,m,d]=x.split('-').map(Number),a=new Date(Date.UTC(y,m-1+offset,1)),last=new Date(Date.UTC(a.getUTCFullYear(),a.getUTCMonth()+1,0)).getUTCDate();a.setUTCDate(Math.min(d,last));return iso(a)}
+const defaultId=c=>'default-'+c;
+function defaults(){return {wallets:C.map(currency=>({id:defaultId(currency),title:'',currency,opening:0,date:'1900-01-01'})),allocations:[],transfers:[],payRules:[],periodLimits:[],debts:[],payments:[]}}
+function migrate(o){return {...o,...defaults(),version:6}}
+const wallet=(o,id)=>o.wallets.find(w=>w.id===id);
+const account=(o,r)=>o.allocations.find(x=>x.ledgerId===r.id)?.walletId||defaultId(r.currency);
+function assign(o,rid,wid){o.allocations=o.allocations.filter(x=>x.ledgerId!==rid);if(!wid.startsWith('default-'))o.allocations.push({ledgerId:rid,walletId:wid})}
+function walletTotal(o,w,asof){return globalThis.GTFlow22.walletBalance(o,w,asof)}
+const openingTotal=(o,c,d)=>globalThis.GTFlow22.actual(o,c,d)-globalThis.GTFlow22.net(o.ledger.filter(r=>r.currency===c&&r.date<=d)),hasOpening=(o,c,d)=>globalThis.GTFlow22.hasData(o,c,d);
+function period(rule,at){if(!date(at)||!rule)return null;if(rule.mode==='biweekly'){const start=day(rule.anchor,Math.floor((ms(at)-ms(rule.anchor))/1209600000)*14);return {start,end:day(start,13)}}const a=rule.anchor, [y,m]=at.split('-').map(Number),[ay,am]=a.split('-').map(Number);let k=(y-ay)*12+m-am,start=addMonth(a,k);if(start>at)start=addMonth(a,--k);return {start,end:day(addMonth(a,k+1),-1)}}
+function schedule(d){return Array.from({length:d.count},(_,i)=>({id:d.id+'-'+i,debtId:d.id,index:i,date:addMonth(d.first,i),amount:Math.floor(d.total/d.count)+(i<d.total%d.count?1:0),currency:d.currency,type:'expense',category:d.category,title:d.title}))}
+function debtRows(o,c,a,b){return (o.debts||[]).filter(d=>d.currency===c).flatMap(schedule).filter(r=>r.date>=a&&r.date<=b&&!o.payments.some(p=>p.debtId===r.debtId&&p.index===r.index))}
+function validate(o){
+ const caps={wallets:40,allocations:500,transfers:500,payRules:7,periodLimits:300,debts:100,payments:500};for(const [k,v]of Object.entries(caps))if(!Array.isArray(o[k])||o[k].length>v)throw Error(k);
+ const unique=(arr,fn)=>{if(new Set(arr.map(fn)).size!==arr.length)throw Error('duplicate')};
+ unique(o.wallets,w=>w.id);for(const w of o.wallets){if(!keys(w,['id','title','currency','opening','date'])||!id(w.id)||!C.includes(w.currency)||!date(w.date)||!n(w.opening,-MAX)||!(w.id===defaultId(w.currency)?w.title===''&&w.opening===0&&w.date==='1900-01-01':s(w.title)&&!w.id.startsWith('default-')))throw Error('wallet')}
+ for(const c of C)if(!wallet(o,defaultId(c)))throw Error('default account');
+ unique(o.allocations,a=>a.ledgerId);for(const a of o.allocations){const r=o.ledger.find(r=>r.id===a.ledgerId),w=wallet(o,a.walletId);if(!keys(a,['ledgerId','walletId'])||!r||!w||r.currency!==w.currency||r.date<w.date||w.id.startsWith('default-'))throw Error('allocation')}
+ unique(o.transfers,r=>r.id);for(const r of o.transfers){const a=wallet(o,r.from),b=wallet(o,r.to);if(!keys(r,['id','date','currency','from','to','amount','note'])||!id(r.id)||!a||!b||a===b||a.currency!==r.currency||b.currency!==r.currency||!date(r.date)||r.date<a.date||r.date<b.date||!n(r.amount,1)||typeof r.note!=='string'||r.note.length>120||r.note.includes('\0'))throw Error('transfer')}
+ unique(o.payRules,r=>r.currency);for(const r of o.payRules)if(!keys(r,['currency','mode','anchor'])||!C.includes(r.currency)||!['monthly','biweekly'].includes(r.mode)||!date(r.anchor))throw Error('rule')
+ unique(o.periodLimits,r=>r.currency+'|'+r.start+'|'+r.end);for(const r of o.periodLimits)if(!keys(r,['currency','start','end','limit'])||!C.includes(r.currency)||!date(r.start)||!date(r.end)||r.start>r.end||ms(r.end)-ms(r.start)>31*86400000||!n(r.limit))throw Error('limit')
+ unique(o.debts,d=>d.id);for(const d of o.debts){const w=wallet(o,d.walletId);if(!keys(d,['id','title','currency','total','first','count','walletId','category'])||!id(d.id)||!s(d.title)||!w||w.currency!==d.currency||!n(d.count,1,60)||!n(d.total,d.count)||!date(d.first)||d.first<w.date||!date(addMonth(d.first,d.count-1))||!cats.includes(d.category))throw Error('debt')}
+ unique(o.payments,p=>p.debtId+'|'+p.index);unique(o.payments,p=>p.ledgerId);for(const p of o.payments){const d=o.debts.find(d=>d.id===p.debtId),r=o.ledger.find(r=>r.id===p.ledgerId);if(!keys(p,['debtId','index','ledgerId','created'])||!d||!n(p.index,0,d.count-1)||typeof p.created!=='boolean'||!r||r.type!=='expense'||r.currency!==d.currency||r.category!==d.category||r.amount!==schedule(d)[p.index].amount||account(o,r)!==d.walletId)throw Error('payment')}
+ return true
+}
+function report(o,c,m,now){const start=m+'-01';if(start>now)return null;const prev=addMonth(start,-1),closed=m<now.slice(0,7),end=closed?day(addMonth(start,1),-1):now,prevEnd=closed?day(start,-1):addMonth(now,-1),rows=(a,b)=>o.ledger.filter(r=>r.currency===c&&r.date>=a&&r.date<=b),summary=rs=>({income:rs.filter(r=>r.type==='income').reduce((a,r)=>a+r.amount,0),spent:rs.filter(r=>r.type==='expense').reduce((a,r)=>a+r.amount,0),count:rs.length});const cur=rows(start,end),prior=rows(prev,prevEnd),sum=summary(cur),previous=summary(prior),categories=[...cats,'salary'].map(category=>{const f=rs=>rs.filter(r=>r.type==='expense'&&r.category===category).reduce((a,r)=>a+r.amount,0),amount=f(cur);return {category,amount,delta:amount-f(prior)}}).filter(x=>x.amount||x.delta).sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta));return {start,end,prev,prevEnd,closed,...sum,previous,categories,largest:cur.filter(r=>r.type==='expense').sort((a,b)=>b.amount-a.amount)[0]||null}}
+return {defaults,migrate,validate,defaultId,wallet,account,assign,walletTotal,openingTotal,hasOpening,period,schedule,debtRows,report,addMonth,day,date,C,cats};
+});

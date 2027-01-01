@@ -1,0 +1,26 @@
+.sx-intro{display:grid;grid-template-columns: minmax(0,1.3fr) minmax(0,.8fr);gap:18px;align-items:start}
+.sx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-block:18px}
+.sx-card,.sx-step{min-width:0;background:#faf7ef;border:1px solid #c4bcb0;padding:clamp(16px,3vw,26px);overflow-wrap:anywhere}
+.sx-card h2,.sx-step h2{scroll-margin:20px}
+.sx-card p,.sx-step p,.sx-muted{color:#5d5750;line-height:1.55}
+.sx-card strong{display:block;color:#9e3a23;margin-bottom:12px}
+.sx-field{display:grid;gap:8px;font-weight:700;margin:14px 0}
+.sx-page :is(textarea,select){min-width:0;width:100%;max-width:100%;padding:12px;border:1px solid #9a8b7b;border-radius:0;color:#17191c;background:#fffaf2;font:inherit;line-height:1.45;resize:vertical}
+.sx-page :is(textarea,select,button,a):focus-visible{outline:2px solid #ac3d25;outline-offset:3px}
+.sx-output{margin:8px 0;background:#202226!important;color:#f8f2e8!important;white-space:pre-wrap;overflow-wrap:anywhere}
+.sx-page select{min-height:44px}
+.sx-step{margin:12px 0}
+.sx-step>button{margin-top:8px}
+.sx-page button:disabled{opacity:.52;cursor:not-allowed;background:#e8e1d7}
+.sx-checks{display:grid;gap:8px;margin:12px 0}
+.sx-checks>label{display:flex;gap:12px;min-height:44px;align-items:center;font-weight:600;cursor:pointer}
+.sx-checks input{width:20px;height:20px;flex-shrink:0;accent-color:#e14422}
+.sx-status{padding:10px 0;color:#872c13;min-height:38px;line-height:1.4;font-weight:600}
+.sx-badge{display:inline-flex;font:700 12px/1.35 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#e8e1d7;color:#614434;padding:6px 9px;margin:2px 0}
+.sx-saved{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.sx-saved a{border:1px solid #c4bcb0;padding:8px 12px}
+.sx-card .sv-actions{margin-bottom:0}
+.sx-entry-links{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;padding:16px 0}
+.sx-progress{width:fit-content}
+.sx-page [hidden]{display:none!important}
+@media(max-width:680px){.sx-grid,.sx-intro{grid-template-columns:minmax(0,1fr)}.sx-page textarea{font-size:16px}.sx-entry-links a{min-width:0}}

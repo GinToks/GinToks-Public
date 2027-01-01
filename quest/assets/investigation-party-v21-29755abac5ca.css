@@ -1,0 +1,7 @@
+.gt-party{display:grid;gap:.65rem;padding:1rem;border:1px solid currentColor;border-radius:12px;margin:1rem 0}
+.gt-party h3,.gt-party p{margin:0}.gt-party-note{font-size:.875rem;opacity:.85;overflow-wrap:anywhere}
+.gt-party-card{display:grid;gap:.45rem;padding:.7rem;border:1px solid currentColor;border-radius:8px}
+.gt-party-card label,.gt-party-check{display:flex;align-items:center;gap:.5rem;overflow-wrap:anywhere}
+.gt-party input:not([type=checkbox]),.gt-party textarea,.gt-party select{min-width:0;max-width:100%;font:inherit;color:inherit;background:transparent;padding:.5rem;border:1px solid currentColor;border-radius:6px}
+.gt-party textarea{min-height:4rem}.gt-party-button{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:8px;padding:.65rem;text-align:left;overflow-wrap:anywhere;cursor:pointer}
+.gt-party-button:disabled{opacity:.5;cursor:default}

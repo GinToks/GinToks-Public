@@ -1,0 +1,27 @@
+/* Shared settings keep the existing product's light presentation unless explicitly selected.
+   Dark UI palette excludes Worlds canvas, media, texture and personalized board design. */
+:root{--gt-surface:#faf7ef;--gt-text:#17191c;--gt-muted:#5d5750;--gt-border:#c4bcb0}
+html[data-gt-theme=dark]{--gt-surface:#25282c;--gt-text:#f2eee6;--gt-muted:#bfc0c1;--gt-border:#494d51;color-scheme:dark}
+html[data-gt-theme=light]{color-scheme:light}
+[data-gt-pref-select]{min-height:44px;max-width:100%;font:inherit;border:1px solid var(--line,#8b8985);border-radius:8px;color:inherit;background:var(--panel,#faf7ef);padding:8px}
+html[data-gt-product=space][data-gt-theme=dark] body{background:#16191c;color:var(--gt-text)}
+html[data-gt-product=space][data-gt-theme=dark] :is(.ct-card,.ct-library-tools,.ct-benefits>div,.ct-parts>div,.note-card,.note-setup,.sv-card,.sv-panel,.focus-pillar-card,.ct-specs>div,.studio-panel,.workspace-panel,.kit-card,.academy-card,.tool-panel,.tracker-card,.practice-card,.ct-toc,.note-example,.sv-entry,.sv-note,.focus-pillar-head,.ct-takeaway,.sv-result){background:var(--gt-surface);color:var(--gt-text);border-color:var(--gt-border)}
+html[data-gt-product=space][data-gt-theme=dark] :is(.ct-card,.ct-library-tools,.ct-benefits>div,.ct-parts>div,.note-card,.note-setup,.sv-card,.sv-panel,.focus-pillar-card,.ct-specs>div,.studio-panel,.workspace-panel,.kit-card,.academy-card,.tool-panel,.tracker-card,.practice-card,.ct-toc,.note-example,.sv-entry,.sv-note,.focus-pillar-head,.ct-takeaway,.sv-result) :is(h1,h2,h3,h4,strong,summary,a,button,label){color:inherit}
+html[data-gt-product=space][data-gt-theme=dark] :is(.ct-lead,.ct-card p,.ct-card small,.note-card p,.note-card small,.focus-pillar-card p,.focus-pillar-head p,.sv-card p,.sv-panel p,.sv-note,.sv-result p,.ct-reading p,.ct-reading li,.ct-library-tools label,.ct-content-share label,.ct-specs small,.ct-specs span){color:var(--gt-muted)}
+html[data-gt-product=space][data-gt-theme=dark] :is(.ct-kicker,.focus-card-code,.focus-card-symbol,.sv-code,.ct-card .ct-kicker,.note-kicker){color:#ff997f}
+html[data-gt-product=space][data-gt-theme=dark] :is(.focus-card-action,.sv-button,.ct-library-tools input,.ct-content-share input,.sv-panel select,.sv-label select,input:not([type=color]),textarea,select){background:var(--gt-surface);color:var(--gt-text);border-color:var(--gt-border)}
+html[data-gt-product=space][data-gt-theme=dark] :is(.ct-button:not(.secondary),.sv-primary,.gt-release-links a:first-child){background:#ff795b;color:#17191c}
+html[data-gt-product=space][data-gt-theme=dark] :is(.ct-button.secondary,.sv-button:not(.sv-primary),.focus-card-action){color:var(--gt-text)}
+html[data-gt-product=space][data-gt-theme=dark] .ct-library-filters button[aria-pressed=true]{background:#ff795b;color:#17191c;border-color:#ff795b}
+html[data-gt-product=space][data-gt-theme=dark] .ct-card-theme.light{background:#33363a;color:var(--gt-text)}
+html[data-gt-product=space][data-gt-theme=dark] .ct-card-theme.orange{color:#17191c}
+html[data-gt-product=space][data-gt-theme=dark] .s23{--s23-ink:#f4efe6;--s23-muted:#bfc0c1;--s23-line:#494d51;color:var(--gt-text)}
+html[data-gt-product=space][data-gt-theme=dark] .s23 :is(.s23-panel,.s23-card,pre,select,input[type=file]){background:var(--gt-surface);color:var(--gt-text);border-color:var(--gt-border)}
+html[data-gt-product=space][data-gt-theme=dark] .s23 :is(button[aria-pressed=true],.s23-primary){background:#ff795b;color:#17191c}
+html[data-gt-product=worlds][data-gt-theme=dark] :is(.world-drawer,.world-action-dialog){--ink:#f2eee6;--soft:#292c30;--paper:#17191c;--panel:#24272b;--line:#494d51;--muted:#bfc0c1;background:#202327;color:var(--ink);border-color:var(--line)}
+html[data-gt-product=worlds][data-gt-theme=dark] :is(.world-drawer,.world-action-dialog) :is(input:not([type=color]),textarea,select,.template,.world-wizard-entry,.board-design,.board-preset,.pin-editor,.pin-compose,.pin-checklist label,.world-album button,.world-gift-reveal,.worlds-custom-rooms #room-create-box,#portal-fields,#gift-fields,#video-fields){background:#292c30;color:#f2eee6;border-color:#494d51}
+html[data-gt-product=worlds][data-gt-theme=dark] .world-drawer .template[aria-pressed=true]{background:#363236;border-color:#ff795b}
+html[data-gt-product=worlds][data-gt-theme=dark] :is(.world-drawer,.world-action-dialog) :is(.primary,.world-wizard-entry strong){color:#17191c}
+html[data-gt-product=worlds][data-gt-theme=dark] .world-drawer .world-wizard-entry strong{color:#ffb69e}
+html[data-gt-product=worlds][data-gt-theme=dark] :is(.world-drawer,.world-action-dialog) :is(.world-wizard-entry small,.studio-top small,.scene-subtitle,.note,.muted,.caption,.mini-label){color:#bfc0c1}
+html[data-gt-product=worlds][data-gt-theme=dark] .world-drawer .primary{background:#ff795b;color:#17191c}

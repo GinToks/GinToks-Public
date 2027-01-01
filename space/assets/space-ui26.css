@@ -1,0 +1,40 @@
+/* Space interaction polish: scoped to its existing controls, preserving all content. */
+.ct-library-tools-top,.ct-library-tools-top label,.ct-library-count,.s25-actions,.s25-chips,.ct-buttons,.note-links{min-width:0}
+.ct-library-tools-top:has(.gt-space-clear){display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:end}
+.gt-space-clear{font:700 .82rem/1.2 inherit;font-family:inherit;font-weight:700;font-size:.82rem;min-height:44px;padding:8px 12px;color:var(--gt-text,#17191c);background:var(--gt-surface,#faf7ef);border:1px solid var(--gt-border,#9a9185);cursor:pointer}
+.gt-space-clear:focus-visible{outline:2px solid #ff4b24;outline-offset:3px}
+.gt-space-clear[hidden]{display:none!important}
+.ct-library-count,#s25-count{font-variant-numeric:tabular-nums;overflow-wrap:anywhere;white-space:normal}
+.ct-library-filters,.s25-chips{align-items:stretch}
+.ct-library-filters button,.s25-chips button{min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+.ct-buttons,.sv-actions,.s25-actions,.note-links{align-items:stretch}
+.ct-buttons > .ct-button,.sv-actions > .sv-button,.s25-actions > .s25-btn,.note-links > .ct-button{min-width:0;text-wrap:pretty;min-height:44px}
+.ct-buttons > .ct-button,.sv-actions > .sv-button,.s25-actions > .s25-btn,.note-links > .ct-button{justify-content:center;text-align:center}
+.s25-actions .s25-btn,.note-links .ct-button{flex:1 1 124px}
+:where(.ct-library-tools,.s25-search) :is(input[type=search],input#s25-search){min-width:0;max-width:100%}
+.space-preview-dialog[open]{overscroll-behavior:contain}
+.space-preview-heading{align-items:center}
+.space-preview-close{flex:0 0 44px}
+:where(.ct-button,.sv-button,.s25-btn,.ct-library-filters button,.s25-chips button,.ct-save-material,.gt-space-clear,.space-preview-close,details[data-preview-ready=true]>summary):focus-visible{outline:2px solid #ff4b24;outline-offset:3px}
+@media (hover:hover) and (pointer:fine){
+ :where(.gt-space-clear,.ct-save-material,details[data-preview-ready=true]>summary):hover{border-color:#ff4b24}
+}
+@media(prefers-reduced-motion:no-preference){
+ :where(.ct-button,.sv-button,.s25-btn,.ct-library-filters button,.s25-chips button,.ct-save-material,.gt-space-clear,.space-preview-close){transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform .12s cubic-bezier(.2,.8,.2,1)}
+ :where(.ct-button,.sv-button,.s25-btn,.ct-library-filters button,.s25-chips button,.ct-save-material,.gt-space-clear,.space-preview-close):active{transform:translateY(1px)}
+ .space-preview-dialog[open]::backdrop{animation:gt-preview-backdrop .16s ease-out}
+ @keyframes gt-preview-backdrop{from{opacity:0}to{opacity:1}}
+}
+@media(prefers-reduced-motion:reduce){
+ :where(.ct-button,.sv-button,.s25-btn,.ct-library-filters button,.s25-chips button,.ct-save-material,.gt-space-clear,.space-preview-close){transition:none!important;transform:none!important}
+ .space-preview-dialog[open],.space-preview-dialog[open]::backdrop{animation:none!important}
+}
+@media(max-width:640px){
+ .ct-library-tools-top:has(.gt-space-clear){grid-template-columns:minmax(0,1fr) auto;align-items:end}
+ .ct-library-tools-top .ct-library-count{grid-column:1/-1;margin:0;padding:0}
+ .ct-library-filters button,.s25-chips button{flex:1 1 auto}
+}
+@media(max-width:360px){
+ .ct-card .ct-buttons .ct-button,.sv-actions .sv-button,.s25-actions .s25-btn,.note-links .ct-button{flex-basis:100%}
+ .gt-space-clear{padding-inline:7px}
+}

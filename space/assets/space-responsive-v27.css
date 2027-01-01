@@ -1,0 +1,48 @@
+/* Space accessibility/responsive QA. Narrow, product-scoped corrections only. */
+html[data-gt-product=space] .note-hero .focus-update-link{color:#ffb29c}
+html[data-gt-product=space] .studio-callout .ct-button.primary{color:#17191c}
+html[data-gt-product=space]:not([data-gt-theme=dark]) main>section.ct-wrap>.ct-button.outline{color:#17191c}
+html[data-gt-product=space][data-gt-theme=dark] :is(.sv-entry p,.sv-lede,.ct-library-count,.ct-library-tools p,.focus-archive,.focus-archive p,.studio-muted,.studio-status,.ct-crumb,.ct-note,.ct-specs dt,.ct-parts>div>span,.kit-language,.pw-more p,.up-card-head time,.up-timeline time,.academy-summary-title small){color:var(--gt-muted)}
+html[data-gt-product=space][data-gt-theme=dark] :is(.sv-back,.sv-link,.focus-update-link,.ct-library-tools label>span,.kit-status,.kit-preview summary span,.s23 .s23-status,.pw-tile small,.pw-more-grid a b,.academy-number,.academy-lesson>summary::after,.wf-choice-tag,.wf-choice-progress){color:#ffb29c}
+html[data-gt-product=space][data-gt-theme=dark] :is(.note-links a:not(.ct-button),.s25-inline a,.focus-archive-links a,.ct-content-share button){color:var(--gt-text)}
+html[data-gt-product=space][data-gt-theme=dark] :is(.sx-card,.sx-step,.pw-tile,.pw-panel,.pw-more-grid a,.academy-lesson,.academy-example,.academy-applied,.academy-choice,.wf-tip,.wf-stage,.wf-output,.tracker-summary>div,.kit-preview,.space-preview-dialog[open],.space-preview-heading,.space-preview-close){background:var(--gt-surface);color:var(--gt-text);border-color:var(--gt-border)}
+html[data-gt-product=space][data-gt-theme=dark] :is(.sx-card,.sx-step,.pw-tile,.pw-panel,.academy-lesson,.wf-stage) :is(input:not([type=color]),textarea,select){background:#202327;color:var(--gt-text);border-color:#64666a}
+html[data-gt-product=space][data-gt-theme=dark] :is(.pw-tile p,.pw-more-grid a span,.academy-feedback,.s23 .s23-muted,.space-preview-note [data-copy-status]){color:var(--gt-muted)}
+html[data-gt-product=space][data-gt-theme=dark] :is(.pw-tile,.pw-more-grid a,.academy-lesson>summary):hover{background:#303438;border-color:#ff997f}
+html[data-gt-product=space][data-gt-theme=dark] :is(.s23 button:not([aria-pressed=true]),.s23 .s23-btn:not(.s23-primary),.up-toolbar button:not([aria-pressed=true]),.up-mark:not([aria-pressed=true]),.wf-choice:not([aria-pressed=true])){background:var(--gt-surface);color:var(--gt-text);border-color:#66696c}
+html[data-gt-product=space][data-gt-theme=dark] :is(.s23 button:not([aria-pressed=true]),.s23 .s23-btn:not(.s23-primary)):hover{color:#ffb29c;border-color:#ffb29c}
+html[data-gt-product=space][data-gt-theme=dark] :is(.up-toolbar button[aria-pressed=true],.up-mark[aria-pressed=true]){background:#ff997f;color:#17191c;border-color:#ff997f}
+html[data-gt-product=space][data-gt-theme=dark] .up-card .up-state{background:#313438;color:var(--gt-text);border-color:#a4a8ae}
+html[data-gt-product=space][data-gt-theme=dark] .up-card[data-state=current] .up-state{border-color:#7cbd99;color:#a6e2bf}
+html[data-gt-product=space][data-gt-theme=dark] .up-card[data-state=older] .up-state{border-color:#ff997f;color:#ffb29c}
+html[data-gt-product=space][data-gt-theme=dark] .academy-lesson[data-complete=true] .academy-lesson-state{color:#a6e2bf;background:#263a2e;border-color:#7cbd99}
+html[data-gt-product=space][data-gt-theme=dark] .academy-feedback[data-tone=error]{color:#ffb29c}
+html[data-gt-product=space][data-gt-theme=dark] .academy-feedback[data-tone=success]{color:#a6e2bf}
+html[data-gt-product=space][data-gt-theme=dark] .academy-explain{background:#263a2e;color:#a6e2bf;border-color:#7cbd99}
+html[data-gt-product=space][data-gt-theme=dark] :is(.space-preview-title,.space-preview-close){color:var(--gt-text)}
+html[data-gt-product=space][data-gt-theme=dark] .space-preview-kicker{color:#ffb29c}
+html[data-gt-product=space][data-gt-theme=dark] .space-preview-close:hover{background:#44494c;color:var(--gt-text)}
+/* Prevent fixed viewport-height panels from losing controls in landscape. */
+@media(max-height:400px) and (orientation:landscape){
+ .space-preview-dialog[open]{max-height:calc(100dvh - 16px);max-width:calc(100vw - 16px)}
+ .space-preview-heading{padding:9px 14px}
+ .space-preview-dialog .space-preview-title{font-size:clamp(20px,3vw,26px)}
+ .space-preview-kicker{margin-bottom:3px}
+ .space-preview-content{padding:12px 14px}
+}
+html[data-gt-product=space][data-gt-theme=dark] :is(.sx-card p,.sx-step p,.pw-heading p,.pw-muted){color:var(--gt-muted)}
+html[data-gt-product=space][data-gt-theme=dark] .pw-number{color:#ffb29c}
+html[data-gt-product=space]:not([data-gt-theme=dark]) .ct-product-hero h1 i{color:#b13b25}
+/* Extended page sweep: correct legacy builder/workspace tools and content cards. */
+html[data-gt-product=space][data-gt-theme=dark] :is(.vb-section-head,.vb-module,.ws-overview>div,.ws-empty,.ws-materials>li,.tools-filter,.tool-card){background:var(--gt-surface);color:var(--gt-text);border-color:var(--gt-border)}
+html[data-gt-product=space][data-gt-theme=dark] .vb-module.is-selected{background:#363330;border-color:#ff997f}
+html[data-gt-product=space][data-gt-theme=dark] :is(.vb-breakdown dt,.vb-pricing-note,.vb-module-copy>span:not(.vb-index),.vb-module-copy small,.s23 dl dt,.ct-price small,.ct-status.concept,.tools-filter label,.tool-card p,.tools-note){color:var(--gt-muted)}
+html[data-gt-product=space][data-gt-theme=dark] :is(.vb-module-price,.ct-sample>span,.ct-sources a,.ws-materials a:hover){color:#ffb29c}
+html[data-gt-product=space][data-gt-theme=dark] .ws-materials a{color:var(--gt-text)}
+html[data-gt-product=space]:not([data-gt-theme=dark]) .ct-card-theme.light h3 i{color:#b13b25}
+html[data-gt-product=space][data-gt-theme=dark] .ct-card-theme.orange :is(small,h3){color:#17191c}
+html[data-gt-product=space][data-gt-theme=dark]:has([data-cabinet-product]){--bg:#141517;--panel:#202225;--ink:#f4f1e9;--sub:#b9bbc0;--line:#41434a;--accent:#ff8c70;--hot:#ff754f;--soft:#292c30;--ok:#8fd3ac}
+
+html[data-gt-product=space][data-gt-theme=dark] .vb-index{color:#ffb29c}
+
+html[data-gt-product=space][data-gt-theme=dark] .tool-disclosure{color:var(--gt-muted)}

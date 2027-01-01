@@ -1,0 +1,11 @@
+.flow25-panel{margin:.8rem 0;min-width:0;overflow-wrap:anywhere;display:grid;gap:12px}
+.flow25-panel h3,.flow25-panel p{margin:0}.flow25-panel [hidden]{display:none!important}
+.flow25-form,.flow25-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;align-items:end}
+.flow25-form button{min-height:44px;white-space:normal}
+.flow25-row{min-width:0;display:grid;gap:6px;grid-template-columns:minmax(0,1fr) auto;align-items:start;border:1px solid var(--line,#9996);border-radius:14px;padding:12px;margin:6px 0}
+.flow25-grid .flow25-row{grid-template-columns:minmax(0,1fr);margin:0}
+.flow25-row strong,.flow25-row small{display:block;overflow-wrap:anywhere}.flow25-row small{font-size:.82rem;opacity:.82;margin-top:3px}
+.flow25-row .btn{min-height:44px;white-space:normal}
+.flow25-calm .flow25-grid{display:none}.flow25-calm-active .flow25-calm .flow25-grid{display:grid}
+.flow25-calm-active #home-view>*:not(.flow25-calm){display:none!important}
+@media(max-width:420px){.flow25-row{grid-template-columns:minmax(0,1fr)}.flow25-row .btn{width:100%}}

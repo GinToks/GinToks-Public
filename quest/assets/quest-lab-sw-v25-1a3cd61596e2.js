@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('/quest/sw.js',{scope:'/quest/'}).catch(()=>{});

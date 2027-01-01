@@ -1,0 +1,20 @@
+/* New cases, same Quest palette; illustration stays code-native, no external assets. */
+.gtq-featured{margin:clamp(10px,2.4vw,25px) 0 20px;display:grid;gap:12px;min-width:0}
+.gtq-featured h2{font-size:clamp(1.1rem,2.4vw,1.55rem);margin:0 0 4px;line-height:1.2}
+.gtq-promos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gtq-feature-card{overflow:hidden;position:relative;display:grid;gap:7px;min-width:0;padding:16px;border:1px solid #c9c1b4;border-radius:14px;background:#faf7ee;color:#17191c;text-decoration:none}
+html[data-quest-theme=dark] .gtq-feature-card{background:#242629;color:#f5f0e8;border-color:#42454a}
+.gtq-feature-card:hover,.gtq-feature-card:focus-visible{border-color:#ff4d2d;outline:2px solid #ff4d2d;outline-offset:1px}
+.gtq-feature-card h3{margin:0;line-height:1.2;font-size:clamp(1.1rem,2.7vw,1.45rem);overflow-wrap:anywhere}
+.gtq-feature-card p{margin:0;font-size:.88rem;line-height:1.5;overflow-wrap:anywhere}
+.gtq-feature-meta{font-size:.74rem;letter-spacing:.08em;font-weight:800;text-transform:uppercase;opacity:.8}
+.gtq-feature-go{margin-top:5px;font-weight:800;color:#b43b25;font-size:.92rem}
+html[data-quest-theme=dark] .gtq-feature-go{color:#ffa48c}
+.gtq-feature-icon{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#eaded0;color:#a33d26;font-size:1.2rem}
+html[data-quest-theme=dark] .gtq-feature-icon{background:#383335;color:#ffa48c}
+.gtq-newyear-card{position:relative;background:radial-gradient(circle at 90% 50%,#453329 0%,#193331 25%,#151b20 68%);color:#fff4db;border-color:#856f4d;min-height:180px;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,160px);gap:10px;align-items:center}
+html[data-quest-theme=dark] .gtq-newyear-card{background:radial-gradient(circle at 90% 50%,#453329,#193331 25%,#151b20 68%);color:#fff4db;border-color:#856f4d}
+.gtq-newyear-card .gtq-feature-meta{color:#f7d29a;opacity:1}.gtq-newyear-card .gtq-feature-go{color:#ffdc91}.gtq-newyear-card h3{font-size:clamp(1.35rem,3.8vw,2.25rem);max-width:28ch}.gtq-feature-copy{display:grid;gap:7px;min-width:0}
+.gtq-clock-art{max-width:100%;height:auto;color:#f2d189;filter:drop-shadow(0 0 12px rgba(255,215,132,.35))}.gtq-clock-art .star{transform-origin:70px 70px;animation:gtq-season-twinkle 4s ease-in-out infinite}@keyframes gtq-season-twinkle{0%,100%{opacity:.9}50%{opacity:.45}}
+@media(max-width:480px){.gtq-newyear-card{grid-template-columns:minmax(0,1fr) 78px;padding:15px;min-height:160px}.gtq-promos{grid-template-columns:1fr}.gtq-feature-card{padding:14px}}
+@media(prefers-reduced-motion:reduce){.gtq-clock-art .star{animation:none}}

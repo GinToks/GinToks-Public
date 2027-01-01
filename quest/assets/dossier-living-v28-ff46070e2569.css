@@ -1,0 +1,28 @@
+/* Salt on the Watercolor — scoped fictional evidence interface, no external resources. */
+.living-dossier{--living-bg:#f8f6f0;--living-raised:#eeebe2;--living-text:#202124;--living-line:#c9c4b8;--living-accent:#a63823;--living-highlight:#fce4d9;color:var(--living-text);display:grid;gap:12px;min-width:0;max-width:100%;overflow-wrap:anywhere;line-height:1.55}
+html[data-quest-theme=dark] .living-dossier,html[data-theme=dark] .living-dossier{--living-bg:#212326;--living-raised:#2b2e31;--living-text:#f9f4e8;--living-line:#505258;--living-accent:#ff9b80;--living-highlight:#483027}
+.living-panel,.living-secret{display:grid;gap:11px;min-width:0;background:var(--living-bg);border:1px solid var(--living-line);border-radius:14px;padding:clamp(12px,2.4vw,20px)}
+.living-panel h3{margin:0;color:var(--living-text);font-size:clamp(1.05rem,3vw,1.35rem);line-height:1.3}
+.living-copy,.living-document,.living-status{margin:0;color:var(--living-text)}
+.living-evidence,.living-inbox{display:grid;gap:9px;min-width:0;border:1px solid var(--living-line);border-radius:11px;background:var(--living-raised);padding:12px}
+.living-evidence strong,.living-inbox strong{font-size:.98rem;color:var(--living-text)}
+.living-document{white-space:pre-wrap;padding:10px 12px;border-left:3px solid var(--living-accent);background:var(--living-bg);border-radius:0 7px 7px 0;font:500 .92rem/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}
+.living-options,.living-follow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:7px;min-width:0}
+.living-follow{padding:10px;border:1px dashed var(--living-line);border-radius:10px}
+.living-follow .living-copy{grid-column:1/-1}
+.living-dossier .living-button{display:block;width:100%;min-width:0;min-height:44px;padding:11px 13px;border:1px solid var(--living-line);border-radius:10px;background:var(--living-bg);color:var(--living-text);font-family:inherit;font-weight:700;font-size:.95rem;line-height:1.4;text-align:left;overflow-wrap:anywhere;white-space:normal;cursor:pointer;transition:background .12s,border-color .12s}
+.living-dossier .living-button[aria-pressed=true]{border:2px solid var(--living-accent);background:var(--living-highlight);color:var(--living-text)}
+.living-dossier .living-primary{background:#ff5431;border-color:#ff5431;color:#17191b;text-align:center}
+.living-dossier .living-button:focus-visible,.living-secret summary:focus-visible,.living-input:focus-visible{outline:2px solid var(--living-accent);outline-offset:3px}
+.living-dossier .living-button:disabled{opacity:.55;cursor:not-allowed}
+.living-call{display:grid;gap:10px;padding:12px;border-radius:13px;border:1px solid var(--living-line);background:#141c22;color:#eef6f4;min-width:0}
+.living-call-header,.living-inbox-label{font:800 .73rem/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;margin:0;color:#8ee4c5}
+.living-inbox-label{color:var(--living-accent)}.living-call-name{font-size:1.15rem;line-height:1.3;color:#f5fbf8}.living-call .living-copy{color:#eef6f4}
+.living-transcript{display:grid;gap:7px;max-height:22rem;overflow:auto;overscroll-behavior:contain;min-width:0;padding:4px}
+.living-message{display:grid;gap:3px;padding:10px;margin:0;border:1px solid #53666e;border-radius:9px;background:#23323a;color:#f2f6f5;min-width:0;overflow-wrap:anywhere}.living-message strong{font-size:.8rem;color:#8ee4c5}.living-message span{font-size:.92rem;color:#f2f6f5}
+.living-inbox{border-left:3px solid var(--living-accent)}.living-sequence{margin:0;padding:0 0 0 1.65rem;display:grid;gap:6px;min-height:28px}.living-sequence li{padding:8px 6px;background:var(--living-raised);border-radius:6px;font-weight:650}
+.living-input-label{display:grid;gap:7px;color:var(--living-text);font-weight:700;min-width:0}.living-dossier .living-input{width:100%;min-width:0;min-height:48px;padding:10px;border:1px solid var(--living-line);border-radius:9px;background:var(--living-bg);color:var(--living-text);font:700 1rem/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;box-sizing:border-box}
+.living-secret{border-color:var(--living-accent)}.living-secret summary{cursor:pointer;min-height:44px;padding:6px 0;font-weight:800;line-height:1.4}.living-secret-panel{margin-top:8px;padding:0;border:0;background:transparent}.living-secret-badge{background:var(--living-highlight);color:var(--living-text);border-radius:9px;padding:10px;margin:0;font-weight:800}
+.living-status:empty{display:none}.living-status{border:1px solid var(--living-line);border-radius:10px;padding:10px;background:var(--living-raised)}.living-status[data-error="1"]{border-color:var(--living-accent);background:var(--living-highlight)}
+@media (max-width:420px){.living-panel,.living-secret{padding:10px;gap:9px}.living-evidence,.living-call,.living-inbox{padding:10px}.living-secret-panel{padding:0}.living-options,.living-follow{grid-template-columns:minmax(0,1fr)}.living-transcript{max-height:16rem}}
+@media (prefers-reduced-motion:reduce){.living-dossier .living-button{transition:none!important}}

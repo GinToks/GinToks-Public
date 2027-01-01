@@ -1,0 +1,24 @@
+/* Flow UI26: exact finance values never tween; keep digits steady across updates. */
+.metric strong,.item-amount,.goal-values,.chart-readout,.metric-balance strong {
+ font-variant-numeric:tabular-nums lining-nums;
+}
+.tool-nav a {
+ -webkit-tap-highlight-color:transparent;
+ transition:background-color 160ms cubic-bezier(.2,.8,.2,1),color 160ms cubic-bezier(.2,.8,.2,1);
+}
+.tool-nav a:focus-visible,.rail-add:focus-visible {
+ outline:2px solid var(--accent-text,var(--orange));
+ outline-offset:-3px;
+}
+.btn:not(:disabled) {
+ -webkit-tap-highlight-color:transparent;
+ transition:background-color 150ms cubic-bezier(.2,.8,.2,1),border-color 150ms cubic-bezier(.2,.8,.2,1),color 150ms cubic-bezier(.2,.8,.2,1);
+}
+@media (hover:hover) and (pointer:fine) {
+ .tool-nav a:not([aria-current=true]):hover {background:var(--surface);}
+}
+/* Do not dim the whole dashboard when a user changes tabs. */
+.app-panel {animation:none;}
+@media (prefers-reduced-motion:reduce) {
+ .tool-nav a,.btn:not(:disabled),.app-panel {transition:none!important;animation:none!important;}
+}

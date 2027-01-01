@@ -1,0 +1,54 @@
+{
+  "id": "/studio/",
+  "name": "GinToks Studio",
+  "short_name": "Studio",
+  "lang": "en",
+  "description": "Personal workspace for projects and tasks",
+  "start_url": "/studio/en/",
+  "scope": "/studio/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#f4f0e7",
+  "theme_color": "#17191c",
+  "icons": [
+    {
+      "src": "/studio/assets/studio-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/studio/assets/studio-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/studio/assets/studio-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Today",
+      "url": "/studio/en/#today"
+    },
+    {
+      "name": "Projects",
+      "url": "/studio/en/#projects"
+    },
+    {
+      "name": "Plan & focus",
+      "url": "/studio/en/#focus"
+    },
+    {
+      "name": "Calendar",
+      "url": "/studio/en/#calendar"
+    }
+  ]
+}

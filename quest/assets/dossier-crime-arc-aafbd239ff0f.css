@@ -1,0 +1,25 @@
+.cr-pane{--cr-ink:#e7e1d5;--cr-muted:#b6c1bd;--cr-accent:#e9bb80;--cr-edge:#53636b;--cr-panel:#202e36;color:var(--cr-ink);background:radial-gradient(ellipse at 95% 0,#46504955,transparent 55%),linear-gradient(145deg,#17232c,#202a2d);border:1px solid var(--cr-edge);border-radius:var(--gt-radius,12px);padding:clamp(12px,3vw,24px);min-width:0;display:grid;gap:14px;overflow-wrap:break-word}
+.cr-pane *{box-sizing:border-box;min-width:0}
+.cr-header{border-bottom:1px solid var(--cr-edge);padding-bottom:12px}
+.cr-header h3{margin:.5rem 0;font-size:clamp(1.25rem,3vw,1.9rem);color:var(--cr-ink)}
+.cr-header p,.cr-source p{color:var(--cr-muted);margin:.35rem 0;line-height:1.55}
+.cr-kicker{font:600 .75rem/1.5 ui-monospace,monospace;letter-spacing:.08em;color:var(--cr-accent)}
+.cr-frame{display:block;width:100%;height:auto;max-width:620px;margin:auto;border:1px solid var(--cr-edge);border-radius:4px}
+.cr-art,.cr-controls,.cr-actions,.cr-sources{display:grid;gap:9px;min-width:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.cr-art:has(.cr-frame),.cr-art:has(.cr-timeline){display:block}
+.cr-actions{padding-top:12px;border-top:1px solid var(--cr-edge)}
+.cr-btn{font:inherit;font-weight:650;line-height:1.4;padding:12px 10px;color:var(--cr-ink);border:1px solid var(--cr-edge);background:#26353e;border-radius:var(--gt-radius,7px);min-height:44px;text-align:left;overflow-wrap:anywhere;white-space:normal;cursor:pointer}
+.cr-btn:hover,.cr-btn[aria-pressed=true]{border-color:var(--cr-accent);background:#3a4242;color:#fff4d8}
+.cr-btn[aria-pressed=true]{box-shadow:inset 4px 0 var(--cr-accent)}
+.cr-btn:focus-visible{outline:2px solid #fff4d8;outline-offset:3px}
+.cr-btn:disabled{opacity:.68;cursor:default}
+.cr-actions .cr-btn{background:#40372b;border-color:#96774d;color:#ffe1ac}
+.cr-source{background:var(--cr-panel);border:1px solid var(--cr-edge);border-left:3px solid #b09165;border-radius:4px;padding:12px}
+.cr-source strong,.cr-bank h4{color:var(--cr-accent)}
+.cr-bank{display:grid;gap:8px;align-content:start}
+.cr-bank h4{margin:0 0 6px}
+.cr-feedback{min-height:1.5em;margin:0;color:#ffddab;font-weight:600;line-height:1.5}
+.cr-timeline{border-left:2px solid #b09165;list-style-position:inside;margin:0;padding:0 0 0 12px;display:grid;gap:8px}
+.cr-timeline li{padding:10px;background:var(--cr-panel)}
+@media(max-width:480px){.cr-pane{padding:12px;gap:10px}.cr-bank,.cr-sources,.cr-actions,.cr-art,.cr-controls{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.cr-pane *{animation:none!important;transition:none!important}}

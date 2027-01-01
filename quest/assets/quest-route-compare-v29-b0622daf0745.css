@@ -1,0 +1,15 @@
+/* V29 — route comparison has two encodings so overlapping lines are distinct without colour. */
+.qei-other .q29-map-overlay{vector-effect:non-scaling-stroke;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.qei-other .q29-route-a{stroke:#c05d18}.qei-other .q29-route-b{stroke:#27568e;stroke-dasharray:8 7;stroke-width:4}
+.qei-other .q29-compare-map{min-width:0;background:#f8fcfd;border:1px solid #8aabb7;color:#243b44;border-radius:8px;padding:10px}
+.qei-other .q29-compare-map summary{cursor:pointer;min-height:44px;padding:8px 0;font-weight:800;line-height:1.35}
+.qei-other .q29-map-hint,.qei-other .q29-map-status,.qei-other .q29-map-duration,.qei-other .q29-map-totals,.qei-other .q29-map-quote{font-size:.82rem;line-height:1.45;overflow-wrap:anywhere;margin:7px 0!important}
+.qei-other .q29-map-quote{white-space:pre-wrap;color:#4c6069}.qei-other .q29-map-quote:empty,.qei-other .q29-map-totals:empty,.qei-other .q29-map-duration:empty{display:none}
+.qei-other .q29-map-controls{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}.qei-other .q29-map-controls .qei-btn{flex:1 1 7rem}
+.qei-other .q29-map-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.qei-other .q29-map-card{min-width:0;border:1px solid #aebac0;border-inline-start:5px solid #c05d18;padding:8px;background:#fff;overflow-wrap:anywhere}
+.qei-other .q29-card-b{border-inline-start:5px dashed #27568e}
+.qei-other .q29-map-path{font-size:.86rem;line-height:1.45;margin:6px 0!important}
+.qei-other .q29-map-fields{display:grid;gap:5px}.qei-other .q29-map-fields label{font-size:.79rem;display:grid;gap:4px;min-width:0}
+.qei-other .q29-map-fields select{width:100%;min-width:0;min-height:44px;padding:6px;font:inherit;color:#253540;background:#f8fcfd;border:1px solid #9aafbe;border-radius:6px}
+@media(max-width:500px){.qei-other .q29-map-cards{grid-template-columns:minmax(0,1fr)}}

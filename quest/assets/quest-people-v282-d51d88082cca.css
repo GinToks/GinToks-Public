@@ -1,0 +1,62 @@
+.gt-people-open{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+:is(.q24-game-header,.gtnc-game-header):has(.gt-people-open){flex-wrap:wrap;gap:.45rem}
+.gtp-dialog{--gtp-bg:#f5efe5;--gtp-panel:#fffaf0;--gtp-fg:#211e1a;--gtp-edge:#bfb1a0;--gtp-accent:#9a3821;box-sizing:border-box;width:min(1020px,calc(100vw - 20px));max-width:calc(100vw - 20px);max-height:calc(100dvh - 20px);border:1px solid var(--gtp-edge);border-radius:14px;background:var(--gtp-bg);color:var(--gtp-fg);padding:0;overflow:auto;overscroll-behavior:contain}
+html[data-gt-theme=dark] .gtp-dialog,html[data-theme=dark] .gtp-dialog{--gtp-bg:#181a1c;--gtp-panel:#24272b;--gtp-fg:#f3efe8;--gtp-edge:#595c60;--gtp-accent:#ff9b80}
+.gtp-dialog::backdrop{background:#0009}
+.gtp-dialog *{box-sizing:border-box;min-width:0;max-width:100%}
+.gtp-head{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:.65rem;background:var(--gtp-bg);padding:.8rem 1rem;border-bottom:1px solid var(--gtp-edge)}
+.gtp-head h2{margin:0;font-size:clamp(1.05rem,3vw,1.5rem);line-height:1.2;overflow-wrap:anywhere}
+.gtp-head button{flex:0 0 44px}
+.gtp-body{padding:1rem;display:grid;gap:.85rem}
+.gtp-status:not(:empty){padding:.55rem 1rem;color:var(--gtp-accent);overflow-wrap:anywhere}
+.gtp-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:.65rem;align-items:start}
+.gtp-panel,.gtp-source{padding:.75rem;border:1px solid var(--gtp-edge);border-radius:.65rem;display:grid;gap:.6rem;min-width:0;background:var(--gtp-panel)}
+.gtp-dialog :is(h3,h4,p,blockquote){margin:0;overflow-wrap:anywhere}
+.gtp-dialog h4{font-size:1rem}
+.gtp-sub{font-size:.875rem;line-height:1.55;overflow-wrap:anywhere}
+.gtp-quote{white-space:pre-wrap;overflow-wrap:anywhere;padding:.6rem .75rem;border-left:3px solid var(--gtp-accent);line-height:1.5}
+.gtp-note{white-space:pre-wrap}
+.gtp-dialog .gtp-btn{min-height:44px;max-width:100%;min-width:0;padding:.55rem .75rem;background:var(--gtp-bg);color:var(--gtp-fg);border:1px solid var(--gtp-edge);border-radius:.5rem;font:inherit;font-weight:650;cursor:pointer;white-space:normal;overflow-wrap:anywhere}
+.gtp-dialog .gtp-btn[aria-pressed=true]{border:2px solid var(--gtp-accent);color:var(--gtp-accent)}
+.gtp-dialog .gtp-btn:disabled{opacity:.55;cursor:not-allowed}
+.gtp-list button{display:grid;gap:.25rem;text-align:start}
+.gtp-list button small{font-weight:400}
+.gtp-dialog :is(button,input,textarea,select):focus-visible{outline:2px solid var(--gtp-accent);outline-offset:3px}
+.gtp-field{display:grid;gap:.35rem;min-width:0}
+.gtp-dialog :is(input,textarea,select){width:100%;min-height:44px;border:1px solid var(--gtp-edge);border-radius:.4rem;padding:.55rem;background:var(--gtp-bg);color:var(--gtp-fg);font:inherit}
+.gtp-dialog textarea{min-height:80px;resize:vertical}
+.gtp-actions{display:flex;gap:.5rem;flex-wrap:wrap}
+@media(max-width:650px){.gtp-dialog{width:calc(100vw - 10px);max-width:calc(100vw - 10px);max-height:calc(100dvh - 10px)}.gtp-head,.gtp-body{padding:.6rem}.gtp-layout{grid-template-columns:minmax(0,1fr)}.gtp-list{grid-template-columns:repeat(2,minmax(0,1fr))}.gtp-list h3,.gtp-list>p{grid-column:1/-1}.gtp-list button{padding:.4rem}.gtp-actions .gtp-btn{flex:1 1 7rem}}
+@media(prefers-reduced-motion:reduce){.gtp-dialog *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Character dossier portraits, fictional visual identities shared across locales. */
+.gtp-dialog .gtp-portrait{display:block;width:100%;aspect-ratio:122/128;overflow:hidden;background:#344247;border:1px solid var(--gtp-edge);border-radius:.5rem;line-height:0;flex-shrink:0}
+.gtp-portrait svg{display:block;width:100%;height:100%;object-fit:cover}
+.gtp-dialog .gtp-profile-head{display:grid;grid-template-columns:clamp(72px,23%,132px) minmax(0,1fr);gap:.8rem;align-items:center}
+.gtp-profile-head>div{display:grid;gap:.45rem}.gtp-profile-head .gtp-photo-label{font-size:.77rem;line-height:1.35;color:var(--gtp-accent);font-weight:600}
+.gtp-dialog .gtp-list .gtp-btn{display:grid;grid-template-columns:minmax(40px,58px) minmax(0,1fr);gap:.6rem;align-items:center;text-align:left}
+.gtp-list .gtp-btn>div{display:grid;gap:.22rem}
+.gtp-dialog .gtp-list .gtp-btn strong,.gtp-dialog .gtp-list .gtp-btn small{overflow-wrap:anywhere;line-height:1.3}
+.gtp-comparison{grid-template-columns:minmax(0,1fr);gap:.75rem}
+.gtp-comparison-target{display:grid;gap:.4rem;justify-items:center;padding:.5rem;border:1px dashed var(--gtp-edge);border-radius:.5rem}
+.gtp-comparison-target>.gtp-portrait{width:min(190px,100%);aspect-ratio:1.25}
+.gtp-dialog .gtp-portrait-comparison svg{filter:grayscale(.55) contrast(1.08);transform:scale(1.02)}
+.gtp-photo-label{font-size:.78rem;color:var(--gtp-accent);font-weight:700}
+.gtp-photo-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(88px,100%),1fr));gap:.5rem}
+.gtp-dialog .gtp-photo-option{display:grid;gap:.4rem;padding:.45rem;text-align:center;align-content:start;min-width:0}
+.gtp-photo-option>span:last-child{font-size:.83rem;overflow-wrap:anywhere}
+.gtp-photo-feedback:empty{display:none}.gtp-comparison[data-comparison-done] .gtp-photo-feedback{font-weight:700}
+html[data-quest-shape=square] .gtp-dialog :is(.gtp-portrait,.gtp-comparison-target){border-radius:0!important}
+@media(max-width:420px){.gtp-dialog .gtp-list .gtp-btn{grid-template-columns:minmax(34px,45px) minmax(0,1fr);gap:.38rem}.gtp-dialog .gtp-list .gtp-btn small{font-size:.72rem}.gtp-dialog .gtp-profile-head{grid-template-columns:86px minmax(0,1fr)}}
+
+.gtp-dialog .gtp-photo-fold{border:1px solid var(--gtp-edge);border-radius:.5rem;overflow:hidden}
+.gtp-photo-fold>summary{cursor:pointer;min-height:44px;padding:.7rem;font-weight:700;color:var(--gtp-accent)}
+.gtp-photo-fold .gtp-comparison{border:0;border-top:1px solid var(--gtp-edge);border-radius:0}
+html[data-quest-shape=square] .gtp-photo-fold{border-radius:0!important}
+
+@media(max-width:500px){
+ .gtp-dialog .gtp-list .gtp-btn{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;align-content:start;gap:.45rem;padding:.55rem .4rem}
+ .gtp-dialog .gtp-list .gtp-btn>.gtp-portrait{width:clamp(54px,16vw,70px)}
+ .gtp-dialog .gtp-list .gtp-btn>div{width:100%;text-align:center}
+ .gtp-dialog .gtp-list .gtp-btn strong{overflow-wrap:normal;word-break:normal;font-size:clamp(.78rem,3.8vw,.94rem)}
+}

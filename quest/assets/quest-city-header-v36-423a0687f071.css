@@ -1,0 +1,24 @@
+/* Compact city and institution navigation, scoped to their own headers. */
+:is(.gi-header-inner,.lc-city-top),
+:is(.gi-header-inner,.lc-city-top) *{box-sizing:border-box;min-width:0}
+:is(.gi-header-inner,.lc-city-top){
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;
+  max-width:1120px;margin-inline:auto;padding:8px clamp(12px,3vw,28px);gap:10px;
+}
+:is(.gi-brand,.lc-brand){flex:0 1 auto;white-space:nowrap}
+:is(.gi-nav,.lc-city-nav){display:flex;flex:0 0 auto;justify-content:flex-end;flex-wrap:nowrap;gap:6px}
+:is(.gi-nav,.lc-city-nav) a{
+ display:flex;align-items:center;justify-content:center;text-align:center;
+ min-height:44px;min-width:44px;height:auto;max-width:100%;padding:7px 12px;
+ line-height:1.2;font-size:.84rem;white-space:normal;overflow-wrap:normal;
+}
+@media(max-width:480px){
+ :is(.gi-header-inner,.lc-city-top){display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding-block:10px}
+ :is(.gi-brand,.lc-brand){justify-self:start}
+ :is(.gi-nav,.lc-city-nav){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(44px,.54fr);justify-content:stretch;width:100%;gap:6px}
+ :is(.gi-nav,.lc-city-nav) a{padding:7px 6px;font-size:.8rem}
+}
+@media (max-width:280px){
+ :is(.gi-nav,.lc-city-nav){grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 44px;gap:4px}
+ :is(.gi-nav,.lc-city-nav) a{font-size:.76rem;padding-inline:3px}
+}

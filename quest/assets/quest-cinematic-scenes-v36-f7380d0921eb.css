@@ -1,0 +1,62 @@
+/* Local, brief and intentionally non-blocking cinematic scene accents. */
+#quest-root[data-gtx-cinema],#gtnc-root[data-gtx-cinema]{--gtx-ink:#f1ce99;--gtx-wash:#c390523f;--gtx-line:#eac78d95;--gtx-motif:linear-gradient(90deg,transparent 0%,var(--gtx-line) 48%,transparent 100%)}
+:is(#quest-root,#gtnc-root)[data-gtx-genre=mystic]{--gtx-ink:#ead4ff;--gtx-wash:#b37dff3a;--gtx-line:#dbb8ffa8;--gtx-motif:radial-gradient(circle at 50% 50%,#efd7ffdd 0 2%,transparent 5%),radial-gradient(ellipse at 50% 50%,#9f7fe63b 0%,transparent 63%)}
+:is(#quest-root,#gtnc-root)[data-gtx-genre=noir]{--gtx-ink:#f5c2a8;--gtx-wash:#bd665c43;--gtx-line:#e7ad9c9b;--gtx-motif:linear-gradient(115deg,transparent 28%,#bd665c28 35%,#f0aa8caa 49%,transparent 59%)}
+:is(#quest-root,#gtnc-root)[data-gtx-genre=digital]{--gtx-ink:#a4f5e5;--gtx-wash:#7bdfc13a;--gtx-line:#87efd6ab;--gtx-motif:repeating-linear-gradient(0deg,transparent 0 3px,#87efd62e 3px 4px),linear-gradient(90deg,transparent,#87efd668,transparent)}
+:is(#quest-root,#gtnc-root)[data-gtx-genre=archive]{--gtx-ink:#f2d5a5;--gtx-wash:#c1a06f46;--gtx-line:#e7c592ad;--gtx-motif:linear-gradient(90deg,transparent 0%,#d1a96e90 52%,transparent 100%)}
+:is(#quest-root,#gtnc-root)[data-gtx-genre=lab]{--gtx-ink:#b6f0ed;--gtx-wash:#8fcfc34a;--gtx-line:#a7ddd6aa;--gtx-motif:repeating-linear-gradient(90deg,transparent 0 18px,#b6f0ed48 18px 19px)}
+:is(#quest-root,#gtnc-root)[data-gtx-genre=projection]{--gtx-ink:#fff1cf;--gtx-wash:#eee2bc35;--gtx-line:#fff0c69e;--gtx-motif:radial-gradient(ellipse at center,#fff2cf90 0,transparent 66%)}
+:is(#quest-root,#gtnc-root)[data-gtx-genre=city]{--gtx-ink:#ffcbb0;--gtx-wash:#de9b6b3b;--gtx-line:#f4c5939a;--gtx-motif:linear-gradient(105deg,transparent 20%,#efb58a75 42%,#c9b4de40 57%,transparent 80%)}
+:is(#quest-root,#gtnc-root)[data-gtx-genre=winter]{--gtx-ink:#d8f6f0;--gtx-wash:#b5eee04d;--gtx-line:#e4ffeaac;--gtx-motif:radial-gradient(ellipse at center,#d8f6f0ab,transparent 70%)}
+html[data-quest-theme=light] :is(#quest-root,#gtnc-root)[data-gtx-cinema]{--gtx-wash:#79583123;--gtx-line:#815e3e83;--gtx-ink:#865a28}
+html[data-quest-theme=light] :is(#quest-root,#gtnc-root)[data-gtx-genre=mystic]{--gtx-ink:#76519d;--gtx-wash:#9474bc33;--gtx-line:#8d5fa78c}
+html[data-quest-theme=light] :is(#quest-root,#gtnc-root)[data-gtx-genre=digital]{--gtx-ink:#167260;--gtx-wash:#2d998f29;--gtx-line:#267d719b}
+.gtx-scene-frame{position:relative}
+.gtx-scene-sweep{position:absolute;pointer-events:none;z-index:0;inset:0 0 auto;height:clamp(16px,5vw,36px);max-width:100%;overflow:hidden;opacity:0;background:var(--gtx-motif);border-top:1px solid var(--gtx-line);border-radius:inherit;contain:paint}
+.gtx-scene-sweep i{position:absolute;top:50%;width:4px;height:4px;border-radius:100%;background:var(--gtx-line);opacity:0;pointer-events:none}
+.gtx-scene-sweep i:nth-child(1){left:12%;--gtx-delay:10ms}.gtx-scene-sweep i:nth-child(2){left:31%;--gtx-delay:55ms}.gtx-scene-sweep i:nth-child(3){left:52%;--gtx-delay:100ms}.gtx-scene-sweep i:nth-child(4){left:72%;--gtx-delay:160ms}.gtx-scene-sweep i:nth-child(5){left:89%;--gtx-delay:215ms}
+:is(#quest-root,#gtnc-root)[data-gtx-cinema=cinematic] .gtx-scene-sweep{animation:gtx-sweep 760ms cubic-bezier(.2,.7,.25,1) both}
+:is(#quest-root,#gtnc-root)[data-gtx-cinema=light] .gtx-scene-sweep{animation:gtx-sweep 280ms ease-out both}
+:is(#quest-root,#gtnc-root)[data-gtx-cinema=cinematic] .gtx-title-reveal{animation:gtx-title 580ms cubic-bezier(.2,.7,.25,1) both}
+:is(#quest-root,#gtnc-root)[data-gtx-cinema=light] .gtx-title-reveal{animation:gtx-title-light 220ms ease-out both}
+:is(#quest-root,#gtnc-root)[data-gtx-cinema=cinematic] .gtx-title-reveal[data-gtx-beat=prologue]{animation:gtx-prologue 680ms cubic-bezier(.22,.74,.3,1) both}
+:is(#quest-root,#gtnc-root)[data-gtx-cinema=cinematic][data-gtx-genre=mystic] .gtx-scene-sweep i{animation:gtx-stars 680ms var(--gtx-delay) ease-out both}
+:is(#quest-root,#gtnc-root)[data-gtx-cinema=cinematic][data-gtx-genre=winter] .gtx-scene-sweep i{animation:gtx-snow 680ms var(--gtx-delay) ease-out both}
+:is(#quest-root,#gtnc-root)[data-gtx-cinema=cinematic][data-gtx-genre=digital] .gtx-scene-sweep{animation:gtx-scan 680ms cubic-bezier(.2,.6,.35,1) both}
+:is(#quest-root,#gtnc-root)[data-gtx-cinema=cinematic][data-gtx-genre=projection] .gtx-scene-sweep{animation:gtx-project 730ms ease-out both}
+:is(#quest-root,#gtnc-root)[data-gtx-cinema=cinematic][data-gtx-genre=archive] .gtx-scene-sweep{animation:gtx-paper 640ms ease-out both}
+:is(#quest-root,#gtnc-root)[data-gtx-cinema=cinematic] .gtx-title-reveal[data-gtx-beat=finish]{animation:gtx-finish 720ms ease-out both}
+:is(#quest-root,#gtnc-root)[data-gtx-cinema=cinematic] .gtx-evidence-mark{animation:gtx-evidence 700ms ease-out}
+:is(#quest-root,#gtnc-root)[data-gtx-cinema=light] .gtx-evidence-mark{animation:gtx-evidence 230ms ease-out}
+@keyframes gtx-title{from{opacity:.55;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes gtx-title-light{from{opacity:.85;transform:translateY(2px)}to{opacity:1;transform:none}}
+@keyframes gtx-prologue{0%{opacity:.45;transform:translateY(10px);clip-path:inset(0 0 8% 0)}65%{opacity:1}100%{opacity:1;transform:none;clip-path:inset(0)}}
+@keyframes gtx-sweep{0%{opacity:0;transform:scaleX(.55);transform-origin:left center}32%{opacity:.72}100%{opacity:0;transform:scaleX(1);transform-origin:left center}}
+@keyframes gtx-stars{0%{opacity:0;transform:translateY(10px) scale(.5)}40%{opacity:1}100%{opacity:0;transform:translateY(-8px) scale(1.7)}}
+@keyframes gtx-snow{0%{opacity:.8;transform:translateY(-18px) translateX(-6px)}100%{opacity:0;transform:translateY(16px) translateX(7px)}}
+@keyframes gtx-scan{0%{opacity:0;transform:translateY(-12px)}28%{opacity:.7}100%{opacity:0;transform:translateY(16px)}}
+@keyframes gtx-project{0%{opacity:0;clip-path:inset(0 48%)}36%{opacity:.8}100%{opacity:0;clip-path:inset(0)}}
+@keyframes gtx-paper{0%{opacity:0;clip-path:inset(0 100% 0 0)}34%{opacity:.75}100%{opacity:0;clip-path:inset(0)}}
+@keyframes gtx-finish{0%{opacity:.6;transform:translateY(5px);text-shadow:0 0 12px var(--gtx-ink)}100%{opacity:1;transform:none;text-shadow:none}}
+@keyframes gtx-evidence{0%{outline:2px solid var(--gtx-line);outline-offset:3px}100%{outline:2px solid transparent;outline-offset:0}}
+@media(prefers-reduced-motion:reduce){.gtx-scene-sweep,.gtx-scene-sweep i,.gtx-title-reveal,.gtx-evidence-mark{animation:none!important;transition:none!important;opacity:1!important;transform:none!important;clip-path:none!important}.gtx-scene-sweep{display:none!important}}
+:is(#quest-root,#gtnc-root)[data-gtx-cinema=off] :is(.gtx-title-reveal,.gtx-evidence-mark){animation:none!important;opacity:1!important;transform:none!important;clip-path:none!important}
+:is(#quest-root,#gtnc-root)[data-gtx-cinema=off] .gtx-scene-sweep{display:none!important}
+/* Each campaign family accents its existing authored scene image, never obscuring text. */
+.gtx-art-lens{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:0;contain:paint;background:linear-gradient(115deg,transparent 22%,var(--gtx-line) 48%,transparent 72%);mix-blend-mode:screen;clip-path:inset(0)}
+:is(#quest-root,#gtnc-root)[data-gtx-cinema=cinematic] .gtx-art-lens{animation:gtx-lens 920ms ease-out both}
+:is(#quest-root,#gtnc-root)[data-gtx-cinema=light] .gtx-art-lens{animation:gtx-lens 320ms ease-out both}
+:is(#quest-root,#gtnc-root)[data-gtx-genre=mystic] .gtx-art-lens{background:radial-gradient(ellipse at 38% 36%,#ddb8ff90,transparent 55%),radial-gradient(ellipse at 80% 75%,#9dc8ff50,transparent 55%)}
+:is(#quest-root,#gtnc-root)[data-gtx-arc=mirror-hotel] .gtx-art-lens{background:repeating-linear-gradient(124deg,transparent 0 16%,#c9ddff80 17%,transparent 24%)}
+:is(#quest-root,#gtnc-root)[data-gtx-arc=dream-thief] .gtx-art-lens{background:radial-gradient(circle at 29% 42%,#c4a4ffbb,transparent 38%),radial-gradient(circle at 65% 58%,#b0e8d789,transparent 35%)}
+:is(#quest-root,#gtnc-root)[data-gtx-arc=lost-time] .gtx-art-lens{background:conic-gradient(from 25deg at 50% 50%,transparent,#e1b5728a,transparent 24%,transparent 53%,#ffd59b8c,transparent 77%)}
+:is(#quest-root,#gtnc-root)[data-gtx-arc=theatre] .gtx-art-lens{background:conic-gradient(from 150deg at 50% 0%,transparent 0deg,#ffda958f 36deg,transparent 60deg)}
+:is(#quest-root,#gtnc-root)[data-gtx-arc=season] .gtx-art-lens{background:linear-gradient(115deg,#c1edff4c,#c8e9ac60,#ffe3a266,#d9a58650)}
+:is(#quest-root,#gtnc-root)[data-gtx-arc=radio-dead-city] .gtx-art-lens{background:repeating-linear-gradient(90deg,transparent 0 9%,#b8e4de75 10%,transparent 14%)}
+:is(#quest-root,#gtnc-root)[data-gtx-genre=digital] .gtx-art-lens{background:linear-gradient(0deg,transparent 14%,#a2ffe68f 45%,transparent 68%)}
+:is(#quest-root,#gtnc-root)[data-gtx-genre=archive] .gtx-art-lens{background:linear-gradient(90deg,transparent,#f3d09d88,transparent)}
+:is(#quest-root,#gtnc-root)[data-gtx-genre=noir] .gtx-art-lens{background:linear-gradient(130deg,transparent 20%,#eac0a77a 47%,transparent 61%)}
+:is(#quest-root,#gtnc-root)[data-gtx-genre=winter] .gtx-art-lens{background:radial-gradient(circle at 48% 30%,#e6fff6a0,transparent 45%)}
+@keyframes gtx-lens{0%{opacity:0;clip-path:inset(0 100% 0 0)}30%{opacity:.42}72%{opacity:.22}100%{opacity:0;clip-path:inset(0)}}
+@media(prefers-reduced-motion:reduce){.gtx-art-lens{display:none!important;animation:none!important}}
+:is(#quest-root,#gtnc-root)[data-gtx-cinema=off] .gtx-art-lens{display:none!important;animation:none!important}

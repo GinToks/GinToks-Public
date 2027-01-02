@@ -1,0 +1,53 @@
+/* Quest shell/cabinet responsive audit: preserve existing behavior and theme tokens. */
+.qd-top-inner,.is-header-inner,.qa-top,.qd-top-inner *,.is-header-inner *,.qa-top *{box-sizing:border-box;min-width:0}
+.qd-top-inner,.is-header-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;flex-wrap:nowrap}
+.qd-brand,.is-brand{min-width:0;gap:7px;align-items:center}
+.qd-mark,.is-brand>b{flex:0 0 auto;white-space:nowrap;overflow-wrap:normal;word-break:normal}
+.qd-brand>span:last-child,.is-brand>span{min-width:0;white-space:nowrap;overflow-wrap:normal;word-break:normal}
+.qd-brand small,.is-brand small{white-space:nowrap;overflow-wrap:normal;word-break:normal}
+.qd-language,.is-header nav{display:flex;flex:0 0 auto;gap:5px;flex-wrap:nowrap}
+.qd-language>a,.is-header nav>a,.qa-top nav>a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:7px 10px;line-height:1.2;white-space:nowrap}
+.qa-top{gap:9px;min-width:0}
+.qa-top nav{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;min-width:0}
+.qa-top nav>a{border:1px solid var(--qa-line);border-radius:8px;font-size:.81rem}
+.qa-top nav>a[lang]:hover,.qa-top nav>a[lang]:focus-visible{border-color:var(--qa-accent)}
+html[lang=ru] .qa-top nav>a[lang=ru],html[lang=en] .qa-top nav>a[lang=en]{background:var(--qa-accent);color:#17191c;border-color:transparent}
+html[data-quest-shape=square] .qa-top nav>a{border-radius:0!important}
+.qa-top .qa-brand{white-space:nowrap;overflow-wrap:normal;word-break:normal;min-height:44px}
+.qd-card details>summary,.is-panel details>summary{min-height:44px;display:flex;align-items:center;gap:6px}
+.qd-brand,.is-brand,header .brand{min-height:44px}
+.gtq-net-link,.sc-hub>a{display:inline-flex;align-items:center;gap:4px;min-height:44px}
+.is-hero h1{overflow-wrap:normal;word-break:normal;text-wrap:balance}
+.is-hero .is-actions>.is-btn,.is-panel .is-actions>.is-btn{white-space:normal;word-break:normal;overflow-wrap:normal;min-height:44px;text-align:center;line-height:1.25}
+@media(max-width:480px){
+ .qa-top{display:grid;grid-template-columns:minmax(0,1fr);padding:8px 12px;gap:6px}
+ .qa-top nav{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;justify-content:stretch;width:100%}
+ .qa-top nav>a{padding:7px 6px}
+}
+@media(max-width:380px){
+ .qd-top-inner,.is-header-inner{padding:8px 10px;gap:6px}
+ .qd-brand,.is-brand{font-size:.92rem;gap:6px}
+ .qd-mark,.is-brand>b{font-size:1.06rem}
+ .qd-brand small,.is-brand small{font-size:.51rem;letter-spacing:.025em}
+ .qd-language>a,.is-header nav>a{width:44px;min-width:44px;padding:7px 5px}
+ .is-hero h1{font-size:clamp(1.52rem,7.8vw,1.85rem);line-height:1.09;letter-spacing:-.03em}
+ .is-hero .is-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .is-hero .is-actions>.is-btn:nth-child(-n+2){grid-column:1/-1}
+ .is-hero .is-actions>.is-btn{padding:9px 7px;font-size:.84rem}
+}
+@media(max-width:320px){
+ .qd-brand,.is-brand{font-size:.84rem;gap:5px}
+ .qd-mark,.is-brand>b{font-size:1rem}
+ .qd-brand small,.is-brand small{font-size:.46rem;letter-spacing:0}
+ .qd-top-inner,.is-header-inner{padding-inline:7px;gap:5px}
+ .is-hero .is-actions,.is-panel .is-actions{display:grid;grid-template-columns:1fr}
+ .is-hero .is-actions>.is-btn,.is-panel .is-actions>.is-btn{width:100%;padding:9px 10px;grid-column:auto}
+}
+/* Override the higher-specificity installed-app header rules only at ultra-narrow widths. */
+@media(max-width:320px){
+ html.gtq-app-active .qd-top-inner{padding:8px 7px;gap:5px}
+ html.gtq-app-active .qd-brand{font-size:.84rem;gap:5px}
+ html.gtq-app-active .qd-brand small{font-size:.49rem;letter-spacing:0;white-space:nowrap}
+}
+/* Installed-app override otherwise shrinks the same language controls on larger screens. */
+html.gtq-app-active .qd-language>a,html[data-quest-page=hub].gtq-app-active .head .locale{min-width:44px;min-height:44px}

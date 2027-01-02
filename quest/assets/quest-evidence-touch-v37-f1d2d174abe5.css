@@ -1,0 +1,10 @@
+/* Evidence and utility pages: full usable hit areas, not just larger text. */
+.cs-evidence .cs-back{display:inline-flex;align-items:center;min-height:44px;max-width:100%;overflow-wrap:anywhere;box-sizing:border-box}
+.cs-evidence .cs-panel summary,.cs-evidence .cs-hints summary{min-height:44px;align-content:center;box-sizing:border-box}
+.cs-evidence .cs-scrub>button{min-width:44px;min-height:44px}
+.cs-evidence .cs-scrub input[type=range],.qe-frame .qep-range,.qle-desk .qle-range input[type=range]{min-height:44px;min-width:0;box-sizing:border-box}
+.qle-desk .qle-range{align-items:center}
+/* Dedicated print and archive links have the same tap area as their respective controls. */
+body:has(.iv-print-intro,.iv-archive-gate) .d-top .d-brand{min-height:44px;display:inline-flex;align-items:center;box-sizing:border-box}
+@media (max-width:360px){.cs-evidence .cs-scrub{gap:4px}.cs-evidence .cs-evidence-bar{gap:5px}}
+@media print{body:has(.iv-print-intro,.iv-archive-gate) .d-top .d-brand{min-height:0}}

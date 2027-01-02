@@ -1,0 +1,33 @@
+/* Supplemental interview overlay: local, no media downloads, no mandatory animation. */
+.gtli-button{font:inherit;line-height:1.35;min-height:44px;min-width:0;padding:.6rem .8rem;border:1px solid var(--border,#47515a);border-radius:8px;background:var(--panel,#222a30);color:inherit;cursor:pointer;overflow-wrap:anywhere;white-space:normal;text-align:center;transition:background .15s,border-color .15s}
+.gtli-button:hover,.gtli-button[aria-pressed=true]{border-color:#e4b66c;background:color-mix(in srgb,#e4b66c 14%,var(--panel,#222a30))}
+.gtli-button:focus-visible,.gtli-select:focus-visible{outline:2px solid #e4b66c;outline-offset:2px}
+.gtli-open-live{display:block;width:100%;margin:0 0 .6rem;color:#ffe1a8;background:#302b24;border-color:#a48351;font-weight:700}
+.gtli-open-archive{font-size:.84rem;padding:.45rem .6rem;line-height:1.2;min-height:42px}
+.gtli-dialog{box-sizing:border-box;position:fixed;inset:auto;margin:auto;max-height:min(90dvh,920px);width:min(720px,calc(100vw - 24px));max-width:100%;padding:0 1rem 1rem;overflow:auto;overscroll-behavior:contain;color:#f4efe6;background:#171b20;border:1px solid #46515a;border-radius:12px;box-shadow:0 24px 80px #0009;font-family:inherit;scrollbar-width:thin}
+.gtli-dialog::backdrop{background:#000b;backdrop-filter:blur(3px)}
+.gtli-dialog h2,.gtli-dialog h3,.gtli-dialog p{margin:0;line-height:1.45;overflow-wrap:anywhere}
+.gtli-top{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:.7rem;padding:.9rem 0;background:#171b20;border-bottom:1px solid #46515a}
+.gtli-top h2{font-size:clamp(1.05rem,3.8vw,1.35rem)}.gtli-close{width:44px;flex:none;font-size:1.5rem;padding:0}
+.gtli-kicker{display:block;color:#e4b66c;font-size:.73rem;font-family:ui-monospace,monospace;letter-spacing:.07em;margin-bottom:.3rem}
+.gtli-info{font-size:.9rem;color:#b9c3cc;padding:.9rem 0}
+.gtli-field{display:grid;gap:.35rem;font-size:.88rem;color:#c5cfd7;min-width:0;margin:.45rem 0}
+.gtli-select{box-sizing:border-box;width:100%;min-width:0;min-height:44px;font:inherit;color:#f4efe6;background:#20282e;border:1px solid #53606a;border-radius:8px;padding:.6rem;white-space:normal;text-overflow:ellipsis}
+.gtli-card{margin:.65rem 0;padding:.9rem;display:grid;gap:.6rem;background:#20272d;border:1px solid #414a53;border-radius:10px;min-width:0}
+.gtli-card h3{font-size:1.05rem}
+.gtli-muted{font-size:.86rem;color:#b5c1ca}
+.gtli-badges,.gtli-modes{display:flex;flex-wrap:wrap;gap:.4rem}
+.gtli-badges span{font-size:.73rem;background:#171b20;border:1px solid #46515a;padding:.25rem .4rem;border-radius:6px;max-width:100%;overflow-wrap:anywhere}
+.gtli-modes>.gtli-button{flex:1 1 124px;font-size:.88rem}
+.gtli-action-button{width:100%;text-align:left;justify-content:flex-start;background:#18232a;border-color:#506573}
+.gtli-answer{border-left:3px solid #e4b66c}
+.gtli-answer blockquote{margin:0;padding:.75rem;border-radius:6px;border-left:2px solid #8b969f;white-space:pre-wrap;overflow-wrap:anywhere;background:#15191e;color:#f5f0e5;line-height:1.5}
+.gtli-reaction{font-size:.85rem;line-height:1.5;color:#ddc8a9;background:#322a22;padding:.55rem;border-radius:5px;border:1px dashed #7b654b}
+.gtli-status{font-size:.85rem;color:#e4b66c;min-height:1.4em}
+.gtli-history summary{cursor:pointer;line-height:1.5;font-weight:700}
+.gtli-list{padding-left:1.3rem;display:grid;gap:.55rem;margin:.5rem 0;color:#c5cfd7;font-size:.85rem;overflow-wrap:anywhere}
+@media(max-width:390px){.gtli-dialog{width:calc(100vw - 12px);max-height:92dvh;padding:0 .55rem .65rem}.gtli-card{padding:.65rem}.gtli-modes>.gtli-button{flex-basis:100px;padding:.45rem}.gtli-open-archive{flex:1 1 auto;min-width:0}}
+@media(prefers-reduced-motion:reduce){.gtli-button{transition:none}.gtli-dialog::backdrop{backdrop-filter:none}}
+.gtli-new{margin:.5rem 0!important;padding:.65rem;background:#25342e;color:#b9e5cd;border:1px solid #536e5e;border-radius:8px;font-size:.86rem}
+:is(.q24-game-header,.gtnc-game-header) .gtli-open-archive{flex:0 0 auto;margin:0!important;min-height:44px;min-width:44px;max-width:92px;white-space:nowrap;overflow-wrap:normal;padding:.38rem .55rem;font-size:.78rem}
+@media(max-width:390px){:is(.q24-game-header,.gtnc-game-header) .gtli-open-archive{padding:.32rem .42rem;font-size:.72rem;max-width:82px}}

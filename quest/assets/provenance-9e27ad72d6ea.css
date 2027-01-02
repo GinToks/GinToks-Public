@@ -1,0 +1,6 @@
+.q33-provenance{margin:.85rem 0;padding:.55rem .75rem;border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:.5rem;font-size:.83rem;line-height:1.5;color:inherit;overflow-wrap:anywhere}
+.q33-provenance>summary{cursor:pointer;font-weight:650;padding:.2rem 0}
+.q33-provenance p{margin:.5rem 0 .15rem;opacity:.8}
+.q33-source-kind{display:block;font-size:.79rem;font-weight:600;opacity:.78;margin:.2rem 0}
+.q33-cross-links{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}
+.q33-cross-links button{font:inherit;font-size:.82rem;max-width:100%;white-space:normal;overflow-wrap:anywhere;min-height:44px}

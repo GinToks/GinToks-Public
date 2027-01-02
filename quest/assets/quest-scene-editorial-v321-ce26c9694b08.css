@@ -1,0 +1,5 @@
+
+.q321-scene-beat,.q321-scene-coda{font-size:clamp(1rem,2.6vw,1.12rem);line-height:1.65;letter-spacing:0;margin:.75rem 0;color:inherit;max-width:72ch;white-space:pre-wrap;overflow-wrap:anywhere}
+.q321-scene-beat{padding:.2rem .1rem .45rem 0}
+.q321-scene-coda{padding:.85rem .9rem;border-left:3px solid var(--gt-accent,var(--accent,#e2ae83));background:color-mix(in srgb,var(--gt-accent,var(--accent,#e2ae83)) 6%,transparent);border-radius:.35rem}
+.q24-game .q321-scene-beat{margin:.7rem 0;max-width:72ch}
